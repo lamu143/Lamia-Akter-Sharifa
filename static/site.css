@@ -2048,8 +2048,7 @@ html:has(dialog[open]) .cursor{opacity:0}
 .hero-facts a:focus-visible{outline:2px solid var(--rose);outline-offset:8px;border-radius:14px}
 .hero-facts b{display:block;font:400 1.5rem/1.05 var(--f-display);color:var(--head)}
 .hero-facts small{display:block;margin-top:4px;font-size:.86rem;line-height:1.35;color:var(--sub)}
-@media (max-width:1140px) and (min-width:861px){.hero-facts{display:none}}
-@media (max-width:860px){
+@media (max-width:900px){
   .hero-left{max-width:34rem;gap:14px}
   .typed-line{min-height:1.12em;font-size:1.75rem}
   .roles,.typed-line{justify-content:center}
@@ -2080,6 +2079,55 @@ html:has(dialog[open]) .cursor{opacity:0}
 /* On a phone the flower steps back a little, so it covers less of the text */
 @media (max-width:600px){body .safu-fab{width:54px;height:54px}}
 
+
+/* ---- Every screen: thumbs, small phones, tablets on their side, big monitors ---- */
+@media (min-width:901px) and (max-width:1140px){
+  .hero-stage{--fig-w:min(35rem,40vw)}
+  .hero-facts{gap:22px;margin-right:44px}
+  .hero-facts li:nth-child(2){translate:none}
+  .hero-facts a{gap:11px}
+  .fact-ic{width:42px;height:42px}
+  .fact-ic .ic{width:19px;height:19px}
+  .hero-facts b{font-size:1.22rem}
+  .hero-facts small{font-size:.8rem}
+}
+@media (min-width:901px) and (max-height:760px){
+  .hero-stage{margin-top:14px}
+  .is-portrait .sun-wrap,.portrait-ring{width:min(72%,calc(var(--fig-h) - 104px))}
+}
+@media (max-width:1024px),(pointer:coarse){
+  .foot ul{gap:2px}
+  .foot ul a,.f-link{display:inline-flex;align-items:center;min-height:42px;padding-block:0}
+}
+@media (max-width:380px){
+  .nav .brand-name{font-size:1rem}
+  .nav .brand{padding-right:12px}
+}
+@media (max-width:360px){
+  .hero-figure{width:min(60vw,220px)}
+  .nav .bn-last{display:none}
+}
+@media (min-width:2400px){html{font-size:137%}}
+/* Nothing on the page is set smaller than this */
+body :is(.follow-label,.cv-badge small,.pc-meta,.tags li,.cap,.ach-photo-level,.ach-badge,.cat,.edu-abbr,.c-txt small,.field label,.cf-count,.clock-card h3,.foot h3){font-size:max(11.5px,.75rem);letter-spacing:.07em}
+@media (min-width:901px) and (max-height:820px){.hero-stage{margin-top:16px}}
+@media (min-width:2400px){.hero-figure{--fig-h:clamp(680px,62vh,900px)}}
+/* A phone on its side: portrait and words next to each other */
+@media (min-width:600px) and (max-width:900px) and (max-height:500px){
+  .hero-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:20px 28px;margin-top:0}
+  .hero-figure{grid-area:1/1;order:0;justify-self:center;width:min(100%,58svh);margin-block:36px}
+  .hero-left{grid-area:1/2;align-items:flex-start;text-align:left}
+  .roles,.typed-line{justify-content:flex-start}
+  .hero-facts{grid-area:2/1/auto/-1;justify-self:stretch;align-self:start;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+  .follow-rail{grid-area:3/1/auto/-1;justify-self:center}
+  .hero-left{gap:10px}
+  .typed-line{font-size:1.5rem;min-height:0}
+  .hero-copy{font-size:.94rem;line-height:1.55;max-width:32ch}
+  body .safu-fab{width:54px;height:54px}
+}
+.stats div{padding-top:12px}
+.stats div:first-child{padding-left:16px}
+.stats div:first-child::before{left:16px}
 /* ---- Safu, the assistant: a flower with a face, living in a small garden. client/src/safu.rs turns its face ---- */
 :root{--flower:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(0 50 50)'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(45 50 50)'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(90 50 50)'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(135 50 50)'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(180 50 50)'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(225 50 50)'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(270 50 50)'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(315 50 50)'/%3E%3Ccircle cx='50' cy='50' r='26'/%3E%3C/svg%3E");
   --spring:cubic-bezier(.3,1.5,.4,1);--calm:cubic-bezier(.22,1,.36,1);
@@ -2327,3 +2375,5 @@ body.has-top .safu-fab{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   .pond-lilies li:nth-child(3){--x:52%;--y:75%}
   .pond-lilies li:nth-child(4){--x:83%;--y:70%}
 }
+@media (max-width:380px){.safu-panel:not(.has-chat) .safu-who{width:min(190px,calc(100% - 172px))}.safu-panel:not(.has-chat) .safu-greet{font-size:.92rem}}
+@media (max-width:380px) and (min-height:621px){.safu-panel:not(.has-chat) .safu-greet{max-width:calc(100vw - 206px)}}

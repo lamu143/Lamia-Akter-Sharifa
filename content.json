@@ -264,10 +264,10 @@
     "tagline": "Ask me anything about Lamia",
     "greeting": "I know this whole site. Ask me about Lamia, in English or বাংলা.",
     "questions": [
-      {"ask": "What is ShasthoGrid?", "icon": "pulse", "answer": "**ShasthoGrid** is a clinical decision-support platform for Bangladesh, built by Lamia. It checks antibiotics against WHO guidance, scores how ill a patient is, and finds an ICU bed and matching blood. It even works offline, in Bangla and English!\n[[go:projects]]"},
-      {"ask": "Which awards has Lamia won?", "icon": "trophy", "answer": "Two lovely ones! Lamia came **3rd** at HACK THE VIBE 2026, solo, with ShasthoGrid. And in Agent X: The AI Challenge, Lamia placed **50th** at Daffodil International University.\n[[go:achievements]]"},
-      {"ask": "Lamia কী কী স্কিল জানে?", "icon": "bloom", "answer": "অনেক কিছু! Lamia ছয় দিকে কাজ করে: Frontend, Backend, Data & Infra, AI/ML, Research আর Leadership। টুলের মধ্যে আছে React, Next.js, Python, FastAPI, Go, Rust, PyTorch আর Figma।\n[[go:skills]]"},
-      {"ask": "How can I get in touch?", "icon": "mail", "answer": "That's easy! Write a message in the Contact section, or find Lamia on LinkedIn, GitHub and Facebook. Lamia is open to research, hackathons and collaborations.\n[[go:contact]]"}
+      {"ask": "What is ShasthoGrid?", "icon": "pulse", "voice": "static/voice/shasthogrid.mp3", "answer": "**ShasthoGrid** is a clinical decision-support platform for Bangladesh, built by Lamia. It checks antibiotics against WHO guidance, scores how ill a patient is, and finds an ICU bed and matching blood. It even works offline, in Bangla and English!\n[[go:projects]]"},
+      {"ask": "Which awards has Lamia won?", "icon": "trophy", "voice": "static/voice/awards.mp3", "answer": "Two lovely ones! Lamia came **3rd** at HACK THE VIBE 2026, solo, with ShasthoGrid. And in Agent X: The AI Challenge, Lamia placed **50th** at Daffodil International University.\n[[go:achievements]]"},
+      {"ask": "Lamia কী কী স্কিল জানে?", "icon": "bloom", "voice": "static/voice/skills.mp3", "answer": "অনেক কিছু! Lamia ছয় দিকে কাজ করে: Frontend, Backend, Data & Infra, AI/ML, Research আর Leadership। টুলের মধ্যে আছে React, Next.js, Python, FastAPI, Go, Rust, PyTorch আর Figma।\n[[go:skills]]"},
+      {"ask": "How can I get in touch?", "icon": "mail", "voice": "static/voice/contact.mp3", "answer": "That's easy! Write a message in the Contact section, or find Lamia on LinkedIn, GitHub and Facebook. Lamia is open to research, hackathons and collaborations.\n[[go:contact]]"}
     ]
   },
   "guide": [
