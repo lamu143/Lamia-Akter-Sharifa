@@ -127,3 +127,39 @@ func TestLimits(t *testing.T) {
 		t.Error("each visitor should have a limit of their own that wears off")
 	}
 }
+
+func TestOneHomeIsOneVisitor(t *testing.T) {
+	for address, want := range map[string]string{
+		"2001:db8:1:2:aaaa::1": "2001:db8:1:2::/64", "2001:db8:1:2::9": "2001:db8:1:2::/64",
+		"::ffff:10.0.0.7": "10.0.0.7", "10.0.0.7": "10.0.0.7", "odd": "odd",
+	} {
+		if got := Visitor(address); got != want {
+			t.Errorf("%s became %s, want %s", address, got, want)
+		}
+	}
+}
+
+func TestReadsAloud(t *testing.T) {
+	var asked struct {
+		Input []step `json:"input"`
+	}
+	b := newBot(t, func(w http.ResponseWriter, r *http.Request) {
+		_ = json.NewDecoder(r.Body).Decode(&asked)
+		_, _ = io.WriteString(w, `data: {"event_type":"step.delta","delta":{"type":"audio","data":"AQID"}}
+
+data: {"event_type":"step.delta","delta":{"type":"audio","data":"BA=="}}
+
+data: [DONE]
+`)
+	})
+	code, sound := chat(b, `{"say":" হাই! "}`)
+	if code != http.StatusOK || sound != "\x01\x02\x03\x04" {
+		t.Fatalf("got %d %q", code, sound)
+	}
+	if said := asked.Input[0].Content[0]; said.Text != "হাই!" || said.Notes[0].Style != voiceStyle {
+		t.Errorf("asked for %+v", said)
+	}
+	if code, _ := chat(b, `{"say":"`+strings.Repeat("a", maxSay+1)+`"}`); code != http.StatusUnprocessableEntity {
+		t.Errorf("a long text got %d", code)
+	}
+}

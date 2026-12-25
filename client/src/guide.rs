@@ -7,6 +7,7 @@ use crate::{
     markup::{paint, split_marker},
     matching::{best, Entry},
     safu::cheer,
+    voice::Voice,
 };
 use serde::{Deserialize, Serialize};
 use std::{
@@ -40,6 +41,7 @@ struct Guide {
     turns: RefCell<Vec<Turn>>,
     busy: Cell<bool>,
     opener: RefCell<Option<HtmlElement>>,
+    voice: Rc<Voice>,
 }
 
 /// What came back when there was no answer.
@@ -63,9 +65,14 @@ impl Guide {
         }
         self.down();
         let _ = self.input.focus();
+        self.voice.wake();
+        if self.turns.borrow().is_empty() {
+            self.voice.greet();
+        }
     }
 
     fn close(&self) {
+        self.voice.hush();
         self.panel.set_hidden(true);
         if let Some(body) = doc().body() {
             class(&body, "safu-open", false);
@@ -146,6 +153,7 @@ impl Guide {
         if self.busy.get() {
             return;
         }
+        self.voice.hush();
         self.turns.borrow_mut().clear();
         if let Ok(Some(store)) = win().local_storage() {
             let _ = store.remove_item(MEMORY);
@@ -160,6 +168,8 @@ impl Guide {
         if question.is_empty() || self.busy.replace(true) {
             return false;
         }
+        self.voice.hush();
+        self.voice.wake();
         class(&self.panel, "has-chat", true);
         class(&self.panel, "is-thinking", true);
         attr(&self.log, "aria-busy", "true");
@@ -199,6 +209,9 @@ impl Guide {
         }
         self.fill(&bubble, &text);
         self.down();
+        if !self.panel.hidden() {
+            self.voice.say(&text);
+        }
         if real {
             cheer(&self.panel);
             self.remember("bot", &text);
@@ -249,6 +262,18 @@ impl Guide {
         }
     }
 
+    /// Turns the voice on or off. When it comes on, it reads the last answer, so it can be heard.
+    fn speak(self: &Rc<Self>) {
+        if !self.voice.switch() || self.busy.get() {
+            return;
+        }
+        let last = self.turns.borrow().last().filter(|t| t.role == "bot").map(|t| t.text.clone());
+        match last {
+            Some(text) => self.voice.say(&text),
+            None => self.voice.hello(),
+        }
+    }
+
     /// The box grows with the question.
     fn grow(&self) {
         class(&self.form, "has-text", !self.input.value().trim().is_empty());
@@ -279,16 +304,20 @@ fn remembered() -> Vec<Turn> {
 
 pub fn start() -> Option<()> {
     let data = id::<HtmlElement>("guideData")?.text_content()?;
+    let (panel, form): (HtmlElement, HtmlElement) = (id("guidePanel")?, id("guideForm")?);
+    let sound = id::<HtmlElement>("guideVoice")?;
+    let voice = Voice::new(panel.clone(), sound.clone(), form.get_attribute("data-chat").unwrap_or_default());
     let guide = Rc::new(Guide {
-        panel: id("guidePanel")?,
+        panel,
         log: id("guideLog")?,
         input: id("guideInput")?,
-        form: id("guideForm")?,
+        form,
         chips: id("guideChips")?,
         entries: serde_json::from_str(&data).ok()?,
         turns: RefCell::new(remembered()),
         busy: Cell::new(false),
         opener: RefCell::default(),
+        voice,
     });
     for opener in all("#guideOpen, [data-open-guide]") {
         let (me, from) = (guide.clone(), opener.clone());
@@ -297,6 +326,8 @@ pub fn start() -> Option<()> {
     guide.show_all();
     let me = guide.clone();
     on(&id::<HtmlElement>("guideClose")?, "click", move |_| me.close());
+    let me = guide.clone();
+    on(&sound, "click", move |_| me.speak());
     let me = guide.clone();
     on(&id::<HtmlElement>("guideNew")?, "click", move |_| me.forget());
     for chip in all("#guideChips button") {

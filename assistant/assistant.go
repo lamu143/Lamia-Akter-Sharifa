@@ -41,13 +41,15 @@ type Turn struct {
 }
 
 // Bot is an http.Handler that takes {"turns": [...]} and streams the answer as plain text.
+// With {"say": "..."} it reads that text aloud instead; see voice.go.
 type Bot struct {
 	key     string
 	url     string
 	models  []string
 	brief   string
 	visitor func(*http.Request) string
-	limit   *limiter
+	limit   *limiter // for questions
+	voice   *limiter // for reading aloud
 	now     func() time.Time
 }
 
@@ -64,7 +66,7 @@ func New(content []byte, key string, visitor func(*http.Request) string) (*Bot, 
 	}
 	return &Bot{
 		key: strings.TrimSpace(key), url: endpoint, models: models, brief: brief,
-		visitor: visitor, limit: newLimiter(), now: time.Now,
+		visitor: visitor, limit: newLimiter(), voice: newLimiter(), now: time.Now,
 	}, nil
 }
 
@@ -80,9 +82,14 @@ func (b *Bot) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	var body struct {
 		Turns []Turn `json:"turns"`
+		Say   string `json:"say"`
 	}
 	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxBody)).Decode(&body); err != nil {
 		refuse(w, http.StatusBadRequest, "The question could not be read.")
+		return
+	}
+	if body.Say != "" {
+		b.speak(w, r, body.Say)
 		return
 	}
 	turns, err := recent(body.Turns)
@@ -95,26 +102,34 @@ func (b *Bot) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	b.relay(w, r, "text/plain; charset=utf-8", b.models, func(ctx context.Context, model string, say func([]byte) error) error {
+		return b.ask(ctx, model, turns, say)
+	})
+}
+
+// relay passes on what the first model that answers has to say, while it is saying it.
+func (b *Bot) relay(w http.ResponseWriter, r *http.Request, kind string, models []string,
+	ask func(ctx context.Context, model string, say func([]byte) error) error) {
 	ctx, cancel := context.WithTimeout(r.Context(), wholeReply)
 	defer cancel()
 	out := http.NewResponseController(w)
 	_ = out.SetWriteDeadline(b.now().Add(wholeReply + 5*time.Second)) // longer than for a page
 	started := false
-	say := func(text string) error {
+	say := func(data []byte) error {
 		if !started {
 			started = true
-			w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+			w.Header().Set("Content-Type", kind)
 			w.Header().Set("Cache-Control", "no-store")
 			w.Header().Set("X-Accel-Buffering", "no")
 		}
-		if _, err := io.WriteString(w, text); err != nil {
+		if _, err := w.Write(data); err != nil {
 			return err
 		}
 		_ = out.Flush()
 		return nil
 	}
-	for _, model := range b.models {
-		err := b.ask(ctx, model, turns, say)
+	for _, model := range models {
+		err := ask(ctx, model, say)
 		if err == nil && started {
 			return
 		}
@@ -150,8 +165,10 @@ func recent(turns []Turn) ([]Turn, error) {
 }
 
 type part struct {
-	Type string `json:"type"`
-	Text string `json:"text"`
+	Type  string `json:"type"`
+	Text  string `json:"text,omitempty"`
+	Data  []byte `json:"data,omitempty"` // sound, as base64
+	Notes []note `json:"annotations,omitempty"`
 }
 
 type step struct {
@@ -161,8 +178,8 @@ type step struct {
 
 var errRefused = errors.New("request refused")
 
-// ask streams one answer. It gives up early on a model that does not start talking.
-func (b *Bot) ask(ctx context.Context, model string, turns []Turn, say func(string) error) error {
+// ask streams one answer.
+func (b *Bot) ask(ctx context.Context, model string, turns []Turn, say func([]byte) error) error {
 	steps := make([]step, 0, len(turns))
 	for _, t := range turns {
 		kind := "user_input"
@@ -170,14 +187,20 @@ func (b *Bot) ask(ctx context.Context, model string, turns []Turn, say func(stri
 			kind = "model_output"
 		}
 		if strings.TrimSpace(t.Text) != "" {
-			steps = append(steps, step{kind, []part{{"text", t.Text}}})
+			steps = append(steps, step{kind, []part{{Type: "text", Text: t.Text}}})
 		}
 	}
-	body, err := json.Marshal(map[string]any{
+	return b.stream(ctx, map[string]any{
 		"model": model, "stream": true, "store": false, "input": steps,
 		"system_instruction": b.brief + "\n\nToday is " + b.now().UTC().Format("2 January 2006") + ".",
 		"generation_config":  map[string]any{"thinking_level": "low", "max_output_tokens": 2500},
-	})
+	}, func(p part) []byte { return []byte(p.Text) }, say)
+}
+
+// stream sends one request and hands over what `pick` finds in every piece of the reply.
+// It gives up early on a model that does not start.
+func (b *Bot) stream(ctx context.Context, request map[string]any, pick func(part) []byte, say func([]byte) error) error {
+	body, err := json.Marshal(request)
 	if err != nil {
 		return err
 	}
@@ -227,9 +250,12 @@ func (b *Bot) ask(ctx context.Context, model string, turns []Turn, say func(stri
 		if event.Error != nil {
 			return errors.New(event.Error.Message)
 		}
-		if event.Type == "step.delta" && event.Delta.Type == "text" && event.Delta.Text != "" {
+		if event.Type != "step.delta" {
+			continue
+		}
+		if data := pick(event.Delta); len(data) > 0 {
 			impatient.Stop()
-			if err := say(event.Delta.Text); err != nil {
+			if err := say(data); err != nil {
 				return err
 			}
 		}

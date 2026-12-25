@@ -17,7 +17,7 @@ var bot = sync.OnceValues(func() (*assistant.Bot, error) {
 		return nil, err
 	}
 	// Vercel sets this header itself, so visitors cannot make it up.
-	visitor := func(r *http.Request) string { return r.Header.Get("X-Real-Ip") }
+	visitor := func(r *http.Request) string { return assistant.Visitor(r.Header.Get("X-Real-Ip")) }
 	return assistant.New(content, os.Getenv("GEMINI_API_KEY"), visitor)
 })
 

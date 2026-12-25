@@ -20,6 +20,7 @@ mod theme;
 mod ticker;
 mod toggle;
 mod typing;
+mod voice;
 
 use wasm_bindgen::prelude::*;
 

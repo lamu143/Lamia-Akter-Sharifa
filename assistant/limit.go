@@ -1,6 +1,7 @@
 package assistant
 
 import (
+	"net/netip"
 	"sync"
 	"time"
 )
@@ -11,7 +12,8 @@ const (
 	perDay     = 1500 // for everyone together, so nobody can run up the bill
 )
 
-// limiter counts questions in memory. On a serverless host every instance counts for itself.
+// limiter counts requests in memory. On a serverless host every instance counts for itself,
+// so the quota of the Gemini key is the real ceiling there.
 type limiter struct {
 	mu    sync.Mutex
 	seen  map[string][]time.Time
@@ -42,4 +44,17 @@ func (l *limiter) allow(who string, now time.Time) bool {
 	l.seen[who] = append(l.seen[who], now)
 	l.today++
 	return true
+}
+
+// Visitor turns an address into a name for the limits. An IPv6 home owns a whole /64 of
+// addresses, so all of them count as one visitor.
+func Visitor(address string) string {
+	ip, err := netip.ParseAddr(address)
+	if err != nil {
+		return address
+	}
+	if ip = ip.Unmap().WithZone(""); ip.Is6() {
+		return netip.PrefixFrom(ip, 64).Masked().String()
+	}
+	return ip.String()
 }

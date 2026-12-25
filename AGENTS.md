@@ -17,12 +17,12 @@ Prebuilt artifacts in `static/` and `dist/` are checked in, so running the site 
   - `view.go` — template view structs and helpers.
   - `server.go` — HTTP routes (`GET /{$}`, `GET /static/`, `POST /api/contact`, `POST /api/chat`, `GET /healthz`), in-memory gzip precompression, CSP & security headers, and request logging.
   - `contact.go` — `Inbox` contact form handler supporting both JSON (from Rust WASM) and plain form POST fallback; includes honeypot (`website`), field validation, per-visitor rate limiting (5 messages / 10 min), and JSONL persistence.
-  - `assistant/` — the "Safu" chatbot (`POST /api/chat`): turns `content.json` into a system prompt, streams plain text from the Gemini Interactions API, tries several models, and rate-limits visitors.
+  - `assistant/` — the "Safu" chatbot (`POST /api/chat`): turns `content.json` into a system prompt, streams plain text from the Gemini Interactions API, tries several models, reads answers aloud (`voice.go`), and rate-limits visitors.
   - `api/chat.go` — the same chatbot as a Vercel function, for the static copy in `dist/`.
   - `export.go` — writes static `index.html` and copies `static/` to a target directory.
   - `site_test.go` — Go tests.
 - **Rust workspace** (`Cargo.toml`, edition 2021, resolver 2):
-  - `client/` (`client` crate, `cdylib` + `rlib`) — `wasm-bindgen = "=0.2.130"` frontend modules (`nav`, `theme`, `clock`, `scroll`, `guide`, `toggle`, `dom`, `pointer`, `ticker`, `gallery`, `typing`, `bloom`, `cursor`, `markup`, `reveal`, `matching`, `safu`, `carousel`, `form`).
+  - `client/` (`client` crate, `cdylib` + `rlib`) — `wasm-bindgen = "=0.2.130"` frontend modules (`nav`, `theme`, `clock`, `scroll`, `guide`, `toggle`, `dom`, `pointer`, `ticker`, `gallery`, `typing`, `bloom`, `cursor`, `markup`, `reveal`, `matching`, `safu`, `voice`, `carousel`, `form`).
   - `kit/` (`kit` crate) — build-time generator reading `content.json` and `source/` to produce cropped portrait images, favicon, skill logo pattern tiles, pruned `static/site.css`, and `static/langs.json`.
 - **Zig WASM** (`ripple/ripple.zig`) — freestanding `wasm32` water simulation compiled to `static/ripple.wasm`. `web/boot.ts` floats the lilies of `.pond` on it.
 - **TypeScript bootstrap** (`web/`) — `boot.ts`, `theme.ts`, `client.d.ts`, `tsconfig.json`.

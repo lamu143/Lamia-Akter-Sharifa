@@ -16,7 +16,9 @@ serde_json = "1"
 [dependencies.web-sys]
 version = "0.3"
 features = [
-  "Clipboard", "CssStyleDeclaration", "Document", "FontFaceSet", "DomRect", "DomTokenList", "Element", "Event",
+  "AnalyserNode", "AudioBuffer", "AudioBufferSourceNode", "AudioContext", "AudioContextOptions",
+  "AudioDestinationNode", "AudioNode", "AudioScheduledSourceNode", "SpeechSynthesis",
+  "SpeechSynthesisUtterance", "SpeechSynthesisVoice", "Clipboard", "CssStyleDeclaration", "Document", "FontFaceSet", "DomRect", "DomTokenList", "Element", "Event",
   "EventTarget", "Headers", "HtmlButtonElement", "HtmlDialogElement", "HtmlElement", "HtmlFormElement",
   "HtmlImageElement", "HtmlInputElement", "HtmlTextAreaElement", "IntersectionObserver",
   "IntersectionObserverEntry", "IntersectionObserverInit", "KeyboardEvent", "Location", "MediaQueryList",

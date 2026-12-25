@@ -13,12 +13,15 @@ import (
 	"sync"
 	"time"
 	"unicode/utf8"
+
+	"portfolio/assistant"
 )
 
 const (
 	maxBody    = 32 << 10
 	perVisitor = 5
 	window     = 10 * time.Minute
+	maxInbox   = 50 << 20 // bytes; a flood of messages must not fill the disk
 )
 
 // Message is one note from the contact form.
@@ -147,6 +150,9 @@ func (in *Inbox) save(m Message) error {
 	if err != nil {
 		return err
 	}
+	if info, err := f.Stat(); err == nil && info.Size() > maxInbox {
+		return errors.Join(errors.New("the inbox is full"), f.Close())
+	}
 	_, err = f.Write(append(line, '\n'))
 	return errors.Join(err, f.Close())
 }
@@ -175,7 +181,10 @@ func (in *Inbox) allow(who string) bool {
 	return true
 }
 
-func (in *Inbox) visitor(r *http.Request) string {
+// visitor names the sender for the limits.
+func (in *Inbox) visitor(r *http.Request) string { return assistant.Visitor(in.address(r)) }
+
+func (in *Inbox) address(r *http.Request) string {
 	if in.trustProxy {
 		// The last address is the one our own proxy added; earlier ones can be made up.
 		hops := strings.Split(r.Header.Get("X-Forwarded-For"), ",")

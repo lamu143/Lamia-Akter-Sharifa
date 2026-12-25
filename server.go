@@ -13,9 +13,10 @@ import (
 )
 
 func init() {
-	// Not every system knows these two, and browsers insist on them.
+	// Not every system knows these, and browsers insist on them.
 	_ = mime.AddExtensionType(".wasm", "application/wasm")
 	_ = mime.AddExtensionType(".woff2", "font/woff2")
+	_ = mime.AddExtensionType(".mp3", "audio/mpeg")
 }
 
 // Handler wires up the page, the static files, the contact form and the assistant.
