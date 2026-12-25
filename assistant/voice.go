@@ -11,19 +11,25 @@ import (
 // Safu's voice. The free tier of the Gemini API makes only a few recordings a minute for each
 // model, so a second model stands by, and the page falls back to the voice of the browser.
 const (
-	voiceStyle = "sweet, bubbly and playful, with a bright high smile"
+	voiceStyle = "high pitch, giggly and sweet, with a bright smile"
 	maxSay     = 1000 // letters, about a minute of speech
 )
 
-// The voices, as "model voice", in the order they are tried. The Bangla one was designed for Safu
-// and belongs to the project of the API key. With a key from another project it is not found, and
-// Zephyr, which every key has, speaks Bangla too.
+// The voices, as "model voice", in the order they are tried. The first of each was
+// designed for Safu: a little plush toy that came to life, and a fairy from Dhaka. Designed voices
+// belong to the project of the API key. With a key from another project they are not found, and
+// Zephyr, which every key has, speaks both languages.
 var (
-	inEnglish = []string{"gemini-3.8-flash-lite-tts Zephyr", "gemini-3.8-flash-tts Zephyr"}
-	inBangla  = append([]string{
-		"gemini-3.8-flash-lite-tts voice_lgazhevyodsy", "gemini-3.8-flash-tts voice_lgazhevyodsy",
-	}, inEnglish...)
+	inEnglish = cast("voice_cxfxx24gu5z5")
+	inBangla  = cast("voice_lgazhevyodsy")
 )
+
+func cast(voice string) (choices []string) {
+	for _, v := range []string{voice, "Zephyr"} {
+		choices = append(choices, "gemini-3.8-flash-lite-tts "+v, "gemini-3.8-flash-tts "+v)
+	}
+	return choices
+}
 
 func voices(text string) []string {
 	if strings.ContainsFunc(text, func(r rune) bool { return unicode.Is(unicode.Bengali, r) }) {

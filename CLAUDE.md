@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 @AGENTS.md
 
-AGENTS.md (imported above) covers the file map, commands, CLI flags and basic conventions. This file adds only what it leaves out. `README.md` is the owner's guide, written in Bengali.
+AGENTS.md (imported above) covers the file map, commands, CLI flags and basic conventions. This file adds only what it leaves out. `README.md` is the public page of the repository: English first, then the owner's guide in Bengali. Its pictures are in `docs/`.
 
 ## More commands
 
@@ -30,7 +30,7 @@ go run . -export dist                              # refresh dist/ (needs only G
 - **`static/boot.js` was synced by hand** with `web/boot.ts`. It imports `client.js` with the `?v=` version; without that a cached `client.js` fails against a new `client_bg.wasm`.
 - **Skill flower:** petals are radio inputs, so picking works in plain CSS. `client/src/bloom.rs` pins the flower (`.bloom-track.is-pinned`) and maps page scroll to petals, but only if flower and text fit the screen and motion is allowed.
 - **Safu, the chat flower:** `client/src/safu.rs` turns the face toward the pointer (`--gx`, `--gy`), `guide.rs` sets the moods on the panel (`has-chat`, `is-thinking`, `is-talking`, `is-happy`), and `source/extra.css` draws them. The four `assistant.questions` form one flower, so keep four; each `icon` is a symbol in `templates/icons.html`.
-- **Safu's voice:** `client/src/voice.rs` posts `{"say": …}` to `/api/chat`, and `assistant/voice.go` streams raw 24 kHz samples back. The free Gemini tier allows 3 recordings a minute and 10 a day per model, so one answer is one request, and the browser's own voice takes over when the server refuses. The greeting is a recording, `static/voice/hello.mp3`: record it again after changing the voices. A question in `assistant.questions` can carry its own `answer` and a recording of it (`voice`), and then nothing is sent to the model.
+- **Safu's voice:** `client/src/voice.rs` posts `{"say": …}` to `/api/chat`, and `assistant/voice.go` streams raw 24 kHz samples back. The free Gemini tier allows 3 recordings a minute and 10 a day per model, so one answer is one request, and the browser's own voice takes over when the server refuses. Each language has its own voice, designed for Safu and stored in the project of the API key; `Zephyr` stands in for keys from other projects. The greeting is a recording, `static/voice/hello.mp3`: record it again after changing the voices. A question in `assistant.questions` can carry its own `answer` and a recording of it (`voice`), and then nothing is sent to the model.
 - **Sample text stays hidden:** `LoadContent` drops projects whose `chip` is "Sample preview", and `Person.HasEmail` hides an `@example.com` address. With one project left, the `feature` template replaces the carousel.
 - **Vercel:** the function reads `assistant/site.json`, a copy of `content.json` that `-export` writes. A test fails when it is old.
 - **Photos:** the originals of the `.webp` files in `static/img` are in `source/photos` and `static/img/portrait.jpg`.

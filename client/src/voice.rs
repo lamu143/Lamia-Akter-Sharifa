@@ -321,8 +321,8 @@ fn browser(text: &str) -> Option<()> {
         None => {}
     }
     words.set_lang(if lang == "bn" { "bn-BD" } else { "en-US" });
-    words.set_pitch(1.5);
-    words.set_rate(1.05);
+    words.set_pitch(1.65);
+    words.set_rate(1.0);
     synth.speak(&words);
     Some(())
 }
