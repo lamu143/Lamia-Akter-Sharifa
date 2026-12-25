@@ -56,6 +56,14 @@ pub fn after(ms: i32, f: impl FnOnce() + 'static) -> i32 {
     win().set_timeout_with_callback_and_timeout_and_arguments_0(f.unchecked_ref(), ms).unwrap_or(0)
 }
 
+/// Waits inside an async function.
+pub async fn pause(ms: i32) {
+    let timer = js_sys::Promise::new(&mut |done, _| {
+        let _ = win().set_timeout_with_callback_and_timeout_and_arguments_0(&done, ms);
+    });
+    let _ = wasm_bindgen_futures::JsFuture::from(timer).await;
+}
+
 pub fn cancel(timer: i32) {
     win().clear_timeout_with_handle(timer);
 }

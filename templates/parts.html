@@ -9,7 +9,6 @@
 {{define "avatar"}}<img src="static/img/portrait-small.jpg" alt="" width="28" height="28" loading="lazy" decoding="async">{{end}}
 
 {{define "head"}}<div class="sec-head">
-<div class="ghost" aria-hidden="true"><span>{{.ghost}}</span></div>
 <span class="eyebrow reveal">{{.eyebrow}}</span>
 <h2 class="reveal" style="--d:100ms">{{with .plain}}{{.}} {{end}}<em>{{.accent}}</em></h2>
 {{with .sub}}<p class="sec-sub reveal" style="--d:160ms">{{.}}</p>{{end}}
@@ -58,7 +57,7 @@
 </div>
 <figure class="hero-figure is-portrait">
 <span class="sun-wrap" aria-hidden="true"><span class="sun-glow"></span>{{template "wreath"}}</span>
-<span class="portrait-ring"><img class="portrait" src="static/img/portrait.jpg?v={{.Version}}" alt="Portrait of {{.Person.Name}}" width="920" height="920" fetchpriority="high" decoding="async"><img class="portrait portrait-light" src="static/img/portrait-light.jpg?v={{.Version}}" alt="" width="920" height="920" decoding="async"></span>
+<span class="portrait-ring"><img class="portrait" src="static/img/portrait-800.webp?v={{.Version}}" srcset="static/img/portrait-480.webp?v={{.Version}} 480w, static/img/portrait-800.webp?v={{.Version}} 800w" sizes="(max-width:600px) 290px, 380px" alt="Portrait of {{.Person.Name}}" width="920" height="920" fetchpriority="high" decoding="async"><img class="portrait portrait-light" src="static/img/portrait-light-800.webp?v={{.Version}}" srcset="static/img/portrait-light-480.webp?v={{.Version}} 480w, static/img/portrait-light-800.webp?v={{.Version}} 800w" sizes="(max-width:600px) 290px, 380px" alt="" width="920" height="920" fetchpriority="low" decoding="async"></span>
 </figure>
 <ul class="hero-facts reveal" style="--d:680ms" aria-label="Highlights">{{range .Hero.Facts}}
 <li><a href="{{.Link}}"><span class="fact-ic">{{template "ic" .Icon}}</span><span><b>{{.Title}}</b><small>{{.Text}}</small></span></a></li>{{end}}
@@ -72,7 +71,7 @@
 
 {{define "about"}}<section class="sec" id="about">
 <div class="wrap">
-{{template "head" dict "ghost" "About" "eyebrow" "Who I am" "plain" "About" "accent" "Me"}}
+{{template "head" dict "eyebrow" "Who I am" "plain" "About" "accent" "Me"}}
 <div class="about">
 <div class="about-text reveal from-left">
 <p class="about-lead">{{rich .About.Lead}}</p>
@@ -80,7 +79,7 @@
 <dl class="stats">{{range .About.Stats}}<div><dt>{{.Label}}</dt><dd class="grad">{{.Value}}</dd></div>{{end}}</dl>
 <div class="about-more" id="aboutMore" hidden>
 <p>{{rich .About.More}}</p>
-<dl class="info">{{range .About.Info}}<div><dt>{{.K}}</dt><dd>{{.V}}</dd></div>{{end}}<div class="info-wide"><dt>Email</dt><dd>{{.Person.Email}}</dd></div></dl>
+<dl class="info">{{range .About.Info}}<div><dt>{{.K}}</dt><dd>{{.V}}</dd></div>{{end}}{{if .Person.HasEmail}}<div class="info-wide"><dt>Email</dt><dd>{{.Person.Email}}</dd></div>{{end}}</dl>
 </div>
 <button class="btn btn-line btn-sm" type="button" data-toggle="aboutMore" data-more="View Details" data-less="Show Less" aria-expanded="false" aria-controls="aboutMore"><span class="lbl">View Details</span><svg class="ic ic-chev"><use href="#i-chev"/></svg></button>
 </div>
@@ -122,7 +121,7 @@
 
 {{define "skills"}}<section class="sec" id="skills">
 <div class="wrap">
-{{template "head" dict "ghost" "Skills" "eyebrow" "What I do" "plain" "My" "accent" "Skills" "sub" "Six petals, one for each side of my work. Scroll and the flower turns to show them all."}}
+{{template "head" dict "eyebrow" "What I do" "plain" "My" "accent" "Skills" "sub" "Six petals, one for each side of my work. Scroll and the flower turns to show them all."}}
 </div>
 <div class="ticker reveal">{{template "ticker" .TickerOne}}</div>
 <div class="ticker rev reveal" style="--d:120ms">{{template "ticker" .TickerTwo}}</div>
@@ -164,9 +163,24 @@
 </div>
 </article>{{end}}
 
+{{define "feature"}}<article class="feature reveal" style="--tint:{{color .Tint}}">
+{{if .Image}}<div class="feature-shot"><img src="{{.Image}}" alt="{{.Alt}}" width="1440" height="810" loading="lazy" decoding="async"></div>{{end}}
+<div class="feature-copy">
+<p class="pc-meta">{{.Meta}}</p>
+<h3>{{.Name}}</h3>
+<p>{{rich .Desc}}</p>
+{{with .Points}}<ul class="feature-points">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+{{template "tags" .Tags}}
+<div class="feature-go">{{with .Live}}<a class="btn btn-grad" href="{{.}}" target="_blank" rel="noopener">Visit {{$.Name}} {{template "ic" "arrow"}}</a>{{end}}{{with .Code}}<a class="btn btn-ghost" href="{{.}}" target="_blank" rel="noopener">{{template "ic" "github"}} Source code</a>{{end}}</div>
+</div>
+</article>{{end}}
+
 {{define "projects"}}<section class="sec" id="projects">
 <div class="wrap">
-{{template "head" dict "ghost" "Projects" "eyebrow" "What I've built" "plain" "My" "accent" "Projects" "sub" .ProjectsIntro}}
+{{if eq (len .Projects) 1}}{{template "head" dict "eyebrow" "What I've built" "plain" "Featured" "accent" "Project" "sub" .ProjectsIntro}}
+{{template "feature" index .Projects 0}}
+</div>
+{{else}}{{template "head" dict "eyebrow" "What I've built" "plain" "My" "accent" "Projects" "sub" .ProjectsIntro}}
 <div class="proj-bar reveal" style="--d:200ms">
 <span class="proj-hint">Drag, scroll, or step through featured builds</span>
 <div class="proj-nav" aria-label="Featured projects pagination">
@@ -178,7 +192,7 @@
 </div>
 <div class="proj-row reveal" id="projRow1" tabindex="0" role="region" aria-label="Featured projects"><div class="track">
 {{range $i, $p := .Projects}}{{template "project" dict "p" $p "n" $i}}
-{{end}}</div></div>
+{{end}}</div></div>{{end}}
 {{if .MoreProjects}}<div class="proj-row" id="projRow2" tabindex="0" role="region" aria-label="More projects" hidden><div class="track">
 {{range $i, $p := .MoreProjects}}{{template "project" dict "p" $p "n" (add $i (len $.Projects))}}
 {{end}}</div></div>
@@ -187,7 +201,7 @@
 
 {{define "research"}}<section class="sec" id="research">
 <div class="wrap">
-{{template "head" dict "ghost" "Research" "eyebrow" "What I'm exploring" "plain" "My" "accent" "Research"}}
+{{template "head" dict "eyebrow" "What I'm exploring" "plain" "My" "accent" "Research"}}
 <p class="rs-intro reveal">{{rich .ResearchIntro}}</p>
 <div class="rs-grid">
 {{range $i, $t := .Research}}<article class="rs-card reveal" style="--c:{{tint $t.Tint}};--c-ink:{{ink $t.Tint}};--tint:{{tint $t.Tint}};--tint2:var(--a2);--d:{{delay $i 120}}">
@@ -208,7 +222,7 @@
 
 {{define "achievements"}}<section class="sec" id="achievements">
 <div class="wrap">
-{{template "head" dict "ghost" "Wins" "eyebrow" "My wins" "plain" "" "accent" "Achievements" "sub" .AchievementsIntro}}
+{{template "head" dict "eyebrow" "My wins" "plain" "" "accent" "Achievements" "sub" .AchievementsIntro}}
 <div class="ach-grid">
 {{range $i, $a := .Achievements}}<div class="ach-cell ach-feature reveal" style="--i:{{$i}}"><article class="ach" data-set data-date="{{$a.Date}}" data-badge="{{$a.Badge}}" data-level="{{$a.Level}}" data-big="{{$a.Big}}">
 {{if $a.Photos}}{{$p := index $a.Photos 0}}<button class="ach-photo" type="button" data-photo="{{$p.Src}}" data-cap="{{$p.Cap}}" data-alt="{{$p.Alt}}" aria-label="Open the photo gallery for {{$a.Name}}"><img src="{{$p.Src}}" alt="" loading="lazy" decoding="async">{{template "medal" $a}}<span class="ach-photo-hint">View {{len $a.Photos}} photo{{if gt (len $a.Photos) 1}}s{{end}}</span></button>
@@ -231,7 +245,7 @@
 
 {{define "experience"}}<section class="sec" id="experience">
 <div class="wrap">
-{{template "head" dict "ghost" "Journey" "eyebrow" "My journey" "plain" "My" "accent" "Experience" "sub" .ExperienceIntro}}
+{{template "head" dict "eyebrow" "My journey" "plain" "My" "accent" "Experience" "sub" .ExperienceIntro}}
 <div class="tl" id="tl">
 <div class="tl-rail" aria-hidden="true"><span class="tl-fill" id="tlFill"></span><span class="tl-bead"></span></div>
 {{range $i, $j := .Experience}}<article class="tl-item" style="--c:{{tint $j.Tint}};--c-ink:{{ink $j.Tint}}">
@@ -251,7 +265,7 @@
 
 {{define "education"}}<section class="sec" id="education">
 <div class="wrap">
-{{template "head" dict "ghost" "Study" "eyebrow" "Where I study" "plain" "My" "accent" "Education"}}
+{{template "head" dict "eyebrow" "Where I study" "plain" "My" "accent" "Education"}}
 {{range .Education}}<article class="edu reveal" style="--c:var(--a2);--c-ink:var(--a2-ink)">
 <div class="edu-logo">{{if .Logo}}<img src="{{.Logo}}" alt="{{.Name}} logo" width="256" height="256" loading="lazy" decoding="async">{{else}}<span class="edu-cap">{{template "ic" "cap"}}</span>{{end}}</div>
 <div class="edu-body">
@@ -270,16 +284,16 @@
 
 {{define "contact"}}<section class="sec" id="contact">
 <div class="wrap">
-{{template "head" dict "ghost" "Contact" "eyebrow" "Say hello" "plain" "Get In" "accent" "Touch" "sub" .Contact.Sub}}
+{{template "head" dict "eyebrow" "Say hello" "plain" "Get In" "accent" "Touch" "sub" .Contact.Sub}}
 <div class="contact">
 <div class="c-intro reveal from-left">
 <p>{{rich .Contact.Intro}}</p>
 <ul class="c-links">
-<li class="c-row"><span class="c-ic">{{template "ic" "mail"}}</span><span class="c-txt"><small>Email</small><a class="c-mail" href="mailto:{{.Person.Email}}">{{.Person.Email}}</a></span><button class="mini-btn" type="button" data-copy="{{.Person.Email}}">{{template "ic" "copy"}}<span>Copy</span></button></li>
+{{if .Person.HasEmail}}<li class="c-row"><span class="c-ic">{{template "ic" "mail"}}</span><span class="c-txt"><small>Email</small><a class="c-mail" href="mailto:{{.Person.Email}}">{{.Person.Email}}</a></span><button class="mini-btn" type="button" data-copy="{{.Person.Email}}">{{template "ic" "copy"}}<span>Copy</span></button></li>{{end}}
 {{range .Socials}}<li><a class="c-row" href="{{.URL}}" target="_blank" rel="noopener"><span class="c-ic">{{template "ic" .Icon}}</span><span class="c-txt"><small>{{.Name}}</small><span>{{.Note}}</span></span><svg class="ic c-arrow"><use href="#i-arrow"/></svg></a></li>
 {{end}}</ul>
 </div>
-<form class="form reveal from-right" id="contactForm" method="post" action="/api/contact" data-email="{{.Person.Email}}"{{if .Static}} data-static{{end}}>
+<form class="form reveal from-right" id="contactForm" method="post" action="/api/contact" data-email="{{if .Person.HasEmail}}{{.Person.Email}}{{end}}"{{if .Static}} data-static{{end}}>
 <div class="row2">
 <div class="field"><label for="cf-name">Your name</label><input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Your name" required minlength="2" maxlength="120" aria-describedby="err-name"><span class="err" id="err-name" hidden></span></div>
 <div class="field"><label for="cf-email">Your email</label><input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="err-email"><span class="err" id="err-email" hidden></span></div>
@@ -289,9 +303,9 @@
 <button class="btn btn-grad cf-send" type="submit" id="cfSend"><span class="lbl">{{if .Static}}Prepare Message{{else}}Send Message{{end}}</span>{{template "ic" "send"}}</button>
 <p class="form-note" id="formNote" role="status">{{if .Sent}}Message sent. Thank you!{{end}}</p>
 <div class="ready" id="ready" hidden>
-<p><strong>Your message is ready.</strong> Copy it and send it to <span class="mono">{{.Person.Email}}</span>, or open it in your email app.</p>
+<p><strong>Your message is ready.</strong> {{if .Person.HasEmail}}Copy it and send it to <span class="mono">{{.Person.Email}}</span>, or open it in your email app.{{else}}Copy it, then paste it in a message on {{(index .Socials 0).Name}}.{{end}}</p>
 <pre class="ready-text" id="readyText"></pre>
-<div class="ready-actions"><button class="btn btn-grad btn-sm" type="button" id="copyMsg">{{template "ic" "copy"}}<span>Copy message</span></button><a class="btn btn-ghost btn-sm" id="mailLink" href="mailto:{{.Person.Email}}">Open email app</a></div>
+<div class="ready-actions"><button class="btn btn-grad btn-sm" type="button" id="copyMsg">{{template "ic" "copy"}}<span>Copy message</span></button>{{if .Person.HasEmail}}<a class="btn btn-ghost btn-sm" id="mailLink" href="mailto:{{.Person.Email}}">Open email app</a>{{else}}{{with index .Socials 0}}<a class="btn btn-ghost btn-sm" href="{{.URL}}" target="_blank" rel="noopener">Open {{.Name}}</a>{{end}}{{end}}</div>
 </div>
 </form>
 </div>
@@ -308,7 +322,7 @@
 <div class="foot-brand-col">
 <a class="foot-brand" href="#hero" aria-label="{{.Person.Name}}, back to top">{{template "brand" .}}</a>
 <p class="foot-brand-copy">{{.Person.Description}}</p>
-<a class="foot-brand-mail" href="mailto:{{.Person.Email}}">{{.Person.Email}}</a>
+{{if .Person.HasEmail}}<a class="foot-brand-mail" href="mailto:{{.Person.Email}}">{{.Person.Email}}</a>{{end}}
 </div>
 <nav aria-label="Footer">
 <h3>Navigation</h3>
@@ -316,7 +330,7 @@
 </nav>
 <div>
 <h3>Socials</h3>
-<ul>{{range .Socials}}<li><a href="{{.URL}}" target="_blank" rel="noopener">{{.Name}}</a></li>{{end}}<li><button class="f-link" type="button" data-copy="{{.Person.Email}}">Copy email address</button></li></ul>
+<ul>{{range .Socials}}<li><a href="{{.URL}}" target="_blank" rel="noopener">{{.Name}}</a></li>{{end}}{{if .Person.HasEmail}}<li><button class="f-link" type="button" data-copy="{{.Person.Email}}">Copy email address</button></li>{{end}}</ul>
 </div>
 <div>
 <h3>More</h3>
@@ -347,7 +361,7 @@
 <button class="safu-ico" id="guideClose" type="button" aria-label="Close the chat">{{template "ic" "x"}}</button>
 </header>
 <div class="safu-log" id="guideLog" role="log" aria-live="polite" tabindex="-1"></div>
-<div class="safu-chips" id="guideChips" role="group" aria-label="Try asking">{{range .Assistant.Questions}}<button type="button">{{template "ic" .Icon}}<span>{{.Ask}}</span></button>{{end}}</div>
+<div class="safu-chips" id="guideChips" role="group" aria-label="Try asking">{{range .Assistant.Questions}}<button type="button"{{with .Answer}} data-answer="{{.}}"{{end}}{{with .Voice}} data-voice="{{.}}?v={{$.Version}}"{{end}}>{{template "ic" .Icon}}<span>{{.Ask}}</span></button>{{end}}</div>
 <form class="safu-form" id="guideForm" data-chat="/api/chat">
 <label class="sr-only" for="guideInput">Your question</label>
 <textarea id="guideInput" rows="1" maxlength="1000" placeholder="Ask {{.Assistant.Name}} anything…" autocomplete="off"></textarea>

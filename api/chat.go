@@ -12,13 +12,9 @@ import (
 )
 
 var bot = sync.OnceValues(func() (*assistant.Bot, error) {
-	content, err := os.ReadFile("content.json") // shipped along by "includeFiles" in vercel.json
-	if err != nil {
-		return nil, err
-	}
 	// Vercel sets this header itself, so visitors cannot make it up.
 	visitor := func(r *http.Request) string { return assistant.Visitor(r.Header.Get("X-Real-Ip")) }
-	return assistant.New(content, os.Getenv("GEMINI_API_KEY"), visitor)
+	return assistant.New(assistant.Site, os.Getenv("GEMINI_API_KEY"), visitor)
 })
 
 func Handler(w http.ResponseWriter, r *http.Request) {

@@ -45,12 +45,18 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	if *export != "" {
-		return site.Export(*export)
-	}
 	content, err := files.ReadFile("content.json")
 	if err != nil {
 		return err
+	}
+	if *export != "" {
+		if err := site.Export(*export); err != nil {
+			return err
+		}
+		if _, err := os.Stat("assistant/site.json"); err != nil {
+			return nil // not in the source tree
+		}
+		return os.WriteFile("assistant/site.json", content, 0o644) // for the Vercel function
 	}
 	inbox := NewInbox(*inboxPath, *proxy)
 	key := os.Getenv("GEMINI_API_KEY")

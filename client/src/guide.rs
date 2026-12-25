@@ -44,6 +44,13 @@ struct Guide {
     voice: Rc<Voice>,
 }
 
+/// The answer to a suggested question, written in content.json, and the recording of it.
+#[derive(Clone)]
+struct Ready {
+    answer: String,
+    voice: Option<String>,
+}
+
 /// What came back when there was no answer.
 enum Trouble {
     Told(String), // the server explained itself
@@ -163,7 +170,7 @@ impl Guide {
     }
 
     /// Returns whether the question was taken.
-    fn ask(self: &Rc<Self>, question: &str) -> bool {
+    fn ask(self: &Rc<Self>, question: &str, ready: Option<Ready>) -> bool {
         let question = question.trim().to_string();
         if question.is_empty() || self.busy.replace(true) {
             return false;
@@ -178,7 +185,7 @@ impl Guide {
         self.offer();
         let me = self.clone();
         spawn_local(async move {
-            me.answer(&question).await;
+            me.answer(&question, ready).await;
             class(&me.panel, "is-thinking", false);
             class(&me.panel, "is-talking", false);
             attr(&me.log, "aria-busy", "false");
@@ -187,7 +194,7 @@ impl Guide {
         true
     }
 
-    async fn answer(self: &Rc<Self>, question: &str) -> Option<()> {
+    async fn answer(self: &Rc<Self>, question: &str, ready: Option<Ready>) -> Option<()> {
         let bubble = self.show("bot", "")?;
         class(&bubble, "is-waiting", true);
         for _ in 0..5 {
@@ -195,7 +202,15 @@ impl Guide {
         }
         self.down();
         let mut text = String::new();
-        let end = self.stream(&bubble, &mut text).await;
+        let (known, recording) = ready.map_or((None, None), |r| (Some(r.answer), r.voice));
+        let end = match known {
+            Some(answer) => {
+                pause(650).await; // a moment to think, so the answer does not jump in
+                text = answer;
+                Ok(())
+            }
+            None => self.stream(&bubble, &mut text).await,
+        };
         class(&bubble, "is-waiting", false);
         let mut real = !text.trim().is_empty();
         if !real {
@@ -210,7 +225,7 @@ impl Guide {
         self.fill(&bubble, &text);
         self.down();
         if !self.panel.hidden() {
-            self.voice.say(&text);
+            self.voice.say(&text, recording);
         }
         if real {
             cheer(&self.panel);
@@ -269,7 +284,7 @@ impl Guide {
         }
         let last = self.turns.borrow().last().filter(|t| t.role == "bot").map(|t| t.text.clone());
         match last {
-            Some(text) => self.voice.say(&text),
+            Some(text) => self.voice.say(&text, None),
             None => self.voice.hello(),
         }
     }
@@ -332,15 +347,17 @@ pub fn start() -> Option<()> {
     on(&id::<HtmlElement>("guideNew")?, "click", move |_| me.forget());
     for chip in all("#guideChips button") {
         let (me, text) = (guide.clone(), chip.text_content().unwrap_or_default());
+        let ready =
+            chip.get_attribute("data-answer").map(|answer| Ready { answer, voice: chip.get_attribute("data-voice") });
         on(&chip, "click", move |_| {
-            if me.ask(&text) {
+            if me.ask(&text, ready.clone()) {
                 let _ = me.input.focus();
             }
         });
     }
     let me = guide.clone();
     let send = Rc::new(move || {
-        if me.ask(&me.input.value()) {
+        if me.ask(&me.input.value(), None) {
             me.input.set_value("");
             me.grow();
         }

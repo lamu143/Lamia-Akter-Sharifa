@@ -33,7 +33,7 @@ go run .
 
 - Safu `content.json` পড়ে উত্তর দেয়। তাই লেখা বদলালে Safu-ও নতুন তথ্য জানে।
 - Safu নিজের গলায় উত্তর পড়ে শোনায়, বাংলা আর English দুটোতেই। চ্যাটের উপরের স্পিকার বোতামে গলা চালু বা বন্ধ করা যায়।
-- Free Gemini key-তে গলা বানানোর limit কম (প্রতি model-এ মিনিটে প্রায় ৩ বার)। Limit শেষ হলে browser-এর নিজের গলা পড়ে।
+- Free Gemini key-তে গলা বানানোর limit কম (প্রতি model-এ মিনিটে ৩ বার, দিনে ১০ বার)। Limit শেষ হলে browser-এর নিজের গলা পড়ে।
 - Gemini API key থাকে `.env` ফাইলে: `GEMINI_API_KEY=...`। এই ফাইল কাউকে দেবেন না, GitHub-এও দেবেন না।
 - নাম, শুরুর কথা আর সাজেস্ট করা প্রশ্ন বদলাতে `content.json`-এর `assistant` অংশ দেখুন। প্রশ্ন চারটাই রাখুন, চারটা মিলে একটা ফুল হয়। `icon`-এর নাম আসে `templates/icons.html` থেকে।
 - Vercel-এ দিলে Project Settings → Environment Variables-এ `GEMINI_API_KEY` বসান। Docker-এ দিলে `-e GEMINI_API_KEY=...` দিন।

@@ -55,9 +55,13 @@ func TestPageHasEverySectionAndItsFiles(t *testing.T) {
 		t.Error("a value was blocked by the template escaper")
 	}
 	for _, part := range strings.Split(body, `"`) {
-		if strings.HasPrefix(part, "static/") {
-			if res, _ := get(t, srv.URL+"/"+part); res.StatusCode != 200 {
-				t.Errorf("%s: %s", part, res.Status)
+		if !strings.HasPrefix(part, "static/") {
+			continue
+		}
+		for _, one := range strings.Split(part, ", ") { // a srcset names several files
+			file, _, _ := strings.Cut(one, " ")
+			if res, _ := get(t, srv.URL+"/"+file); res.StatusCode != 200 {
+				t.Errorf("%s: %s", file, res.Status)
 			}
 		}
 	}
@@ -174,5 +178,18 @@ func TestExport(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(dir, "static", "client_bg.wasm")); err != nil {
 		t.Error(err)
+	}
+}
+
+func TestSampleTextStaysHidden(t *testing.T) {
+	srv, _ := newServer(t)
+	_, body := get(t, srv.URL)
+	for _, not := range []string{"Sample preview", "Project Two", "Tag one", "example.com"} {
+		if strings.Contains(body, not) {
+			t.Errorf("the page shows %q", not)
+		}
+	}
+	if !strings.Contains(body, `"@type":"Person"`) {
+		t.Error("the description for search engines is missing")
 	}
 }

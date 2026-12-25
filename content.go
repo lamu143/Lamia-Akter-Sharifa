@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io/fs"
 	"net/url"
+	"slices"
 	"strings"
 	"time"
 )
@@ -68,6 +69,9 @@ type Person struct {
 	Description string `json:"description"`
 	CVURL       string `json:"cv_url"`
 }
+
+// HasEmail is false while the address is still the sample one, so nobody writes to it.
+func (p Person) HasEmail() bool { return !strings.HasSuffix(p.Email, "@example.com") }
 
 func (p Person) Name() string { return strings.TrimSpace(p.First + " " + p.Last) }
 
@@ -136,6 +140,13 @@ type Project struct {
 	Tint  string   `json:"tint"`
 	Code  string   `json:"code"`
 	Live  string   `json:"live"`
+
+	Points []string `json:"points"` // what it does, shown when it is the only project
+}
+
+// real leaves out the projects that are still sample text. They show up once their chip is changed.
+func real(all []Project) []Project {
+	return slices.DeleteFunc(all, func(p Project) bool { return p.Chip == "Sample preview" })
 }
 
 type Topic struct {
@@ -225,9 +236,12 @@ type Assistant struct {
 }
 
 // Question is a suggestion in the chat. Four of them make a flower. Icon names a symbol in templates/icons.html.
+// With an Answer it is not sent to the model, and Voice is the recording of that answer.
 type Question struct {
-	Ask  string `json:"ask"`
-	Icon string `json:"icon"`
+	Ask    string `json:"ask"`
+	Icon   string `json:"icon"`
+	Answer string `json:"answer"`
+	Voice  string `json:"voice"`
 }
 
 // GuideEntry is a built-in answer, for when the assistant cannot be reached.
@@ -253,7 +267,9 @@ func LoadContent(files fs.FS) (*Content, error) {
 		}
 		return nil, fmt.Errorf("content.json: %w", err)
 	}
-	return &c, c.check(files)
+	err = c.check(files)
+	c.Projects, c.MoreProjects = real(c.Projects), real(c.MoreProjects)
+	return &c, err
 }
 
 func (c *Content) check(files fs.FS) error {
@@ -300,6 +316,9 @@ func (c *Content) check(files fs.FS) error {
 	}
 	for _, t := range append(append([]Tech{}, c.TickerOne...), c.TickerTwo...) {
 		file("ticker "+t.Name, iconPath(t.Icon))
+	}
+	for _, q := range c.Assistant.Questions {
+		file("assistant "+q.Ask, q.Voice)
 	}
 	for _, s := range c.Skills {
 		for _, l := range s.Logos {

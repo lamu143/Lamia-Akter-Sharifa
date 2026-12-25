@@ -1,10 +1,17 @@
 package assistant
 
 import (
+	_ "embed"
 	"encoding/json"
 	"fmt"
 	"strings"
 )
+
+// Site is a copy of content.json for the Vercel function, which cannot reach files outside its own
+// packages. "go run . -export dist" writes it.
+//
+//go:embed site.json
+var Site []byte
 
 // Parts of content.json that only matter for drawing the page, or that no section shows.
 var skip = map[string]bool{

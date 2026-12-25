@@ -76,6 +76,30 @@ func progress(s School, now time.Time) *Study {
 	return &Study{int(math.Round(done * 100)), fmt.Sprintf("Year %d of %d · in progress", year, max(years, 1))}
 }
 
+// who describes the person for search engines, in the words of schema.org.
+func who(c *Content) map[string]any {
+	p := c.Person
+	about := map[string]any{
+		"@context": "https://schema.org", "@type": "Person", "name": p.Name(), "jobTitle": p.Title,
+		"description": p.Description, "homeLocation": map[string]any{"@type": "Place", "name": p.City},
+	}
+	var links, skills []string
+	for _, s := range c.Socials {
+		links = append(links, s.URL)
+	}
+	for _, s := range c.Skills {
+		skills = append(skills, s.Name)
+	}
+	about["sameAs"], about["knowsAbout"] = links, skills
+	if len(c.Education) > 0 {
+		about["affiliation"] = map[string]any{"@type": "CollegeOrUniversity", "name": c.Education[0].Name}
+	}
+	if p.SiteURL != "" {
+		about["url"], about["image"] = p.SiteURL, p.SiteURL+"/static/img/portrait.jpg"
+	}
+	return about
+}
+
 var boldMark = regexp.MustCompile(`\*\*(.+?)\*\*`)
 
 // rich escapes the text first, then turns **words** into bold.
@@ -97,6 +121,7 @@ func tint(s string) template.CSS { return color("var(--" + s + ")") }
 
 func (s *Site) funcs() template.FuncMap {
 	return template.FuncMap{
+		"who":   who,
 		"rich":  rich,
 		"color": color,
 		"tint":  tint,

@@ -125,13 +125,18 @@ impl Voice {
         });
     }
 
-    /// Reads an answer aloud.
-    pub fn say(self: &Rc<Self>, answer: &str) {
+    /// Reads an answer aloud, or plays the recording of it.
+    pub fn say(self: &Rc<Self>, answer: &str, recording: Option<String>) {
         let parts = pieces(&spoken(answer), LONGEST);
         if !self.on.get() || parts.is_empty() {
             return;
         }
         self.begin(move |me, turn| async move {
+            if let Some(url) = recording {
+                if me.recording(&url, turn).await.is_ok() {
+                    return;
+                }
+            }
             for part in parts {
                 let heard = me.stream(&part, turn).await.unwrap_or(false);
                 if me.turn.get() != turn {
@@ -164,7 +169,7 @@ impl Voice {
     async fn recording(&self, url: &str, turn: u32) -> Result<(), JsValue> {
         let response: Response = JsFuture::from(win().fetch_with_str(url)).await?.dyn_into()?;
         if !response.ok() {
-            return Ok(());
+            return Err(JsValue::NULL);
         }
         let file = JsFuture::from(response.array_buffer()?).await?.dyn_into()?;
         let ctx = self.sound.borrow().as_ref().map(|(ctx, _)| ctx.clone()).ok_or(JsValue::NULL)?;

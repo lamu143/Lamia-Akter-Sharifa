@@ -10,8 +10,8 @@
     "timezone": "Asia/Dhaka",
     "utc": "UTC+6",
     "status": "Open to Research & Collaboration",
-    "site_url": "",
-    "description": "Portfolio of Lamia Akter Sharifa. Projects, skills, research and ways to connect.",
+    "site_url": "https://lamia-akter-sharifa.vercel.app",
+    "description": "Lamia Akter Sharifa studies CSE at Daffodil International University, works in its AR/VR & Game Development Lab, and builds AI tools for real needs, like ShasthoGrid.",
     "cv_url": ""
   },
   "photo": { "crop_x": 150, "crop_y": 610, "crop_size": 760 },
@@ -81,7 +81,13 @@
     {
       "name": "ShasthoGrid",
       "meta": "2026 · Clinical decision support · Health-tech",
-      "desc": "A clinical decision-support platform for Bangladesh. It checks antibiotics against WHO AWaRe guidance, scores patients with NEWS2, and matches critical cases to a staffed ICU bed and compatible blood with Google OR-Tools, using race-proof bookings so the last bed is never given twice. Offline-first, in Bangla and English.",
+      "desc": "A clinical decision-support platform for Bangladesh. It works offline first, in Bangla and in English.",
+      "points": [
+        "Checks antibiotics against WHO AWaRe guidance",
+        "Scores how ill a patient is with NEWS2",
+        "Matches critical cases to a staffed ICU bed and compatible blood, with Google OR-Tools",
+        "Never gives the last bed twice, thanks to race-proof bookings"
+      ],
       "tags": ["WHO AWaRe", "OR-Tools CP-SAT", "PostgreSQL", "Offline-first PWA"],
       "chip": "AWaRe · NEWS2 · ICU & blood",
       "image": "static/img/shasthogrid.webp",
@@ -139,17 +145,17 @@
       "team": "**Project: ShasthoGrid** · Solo Entry · Certificate ID: **HTV26-A-0003**",
       "photos": [
         {
-          "src": "static/img/hack-the-vibe-award.jpg",
+          "src": "static/img/hack-the-vibe-award.webp",
           "alt": "Lamia Akter Sharifa receiving the 3rd Place award and certificate at HACK THE VIBE 2026",
           "cap": "Receiving the 3rd Place award and certificate from Dr. Fernaz Narin Nur and Mr. Md. Hasanuzzaman Dipu at HACK THE VIBE 2026."
         },
         {
-          "src": "static/img/hack-the-vibe-certificate.jpg",
+          "src": "static/img/hack-the-vibe-certificate.webp",
           "alt": "HACK THE VIBE 2026 Certificate of Achievement for 3rd Position — Lamia Akter Sharifa",
           "cap": "Official Certificate of Achievement · 3rd Position (Second Runner-up) · Project: ShasthoGrid · ID: HTV26-A-0003 · 10 December 2026."
         },
         {
-          "src": "static/img/hack-the-vibe-mentor.jpg",
+          "src": "static/img/hack-the-vibe-mentor.webp",
           "alt": "Lamia Akter Sharifa with Hackathon Mentor Nishat Shishir, Lecturer, DIU",
           "cap": "With Hackathon Mentor Nishat Shishir (Lecturer, Daffodil International University) · AR/VR & Game Development Lab."
         }
@@ -166,17 +172,17 @@
       "team": "**Microsoft × NetCom Learning** · 47+ Universities · 50,000+ Students",
       "photos": [
         {
-          "src": "static/img/agentx-prize.jpg",
+          "src": "static/img/agentx-prize.webp",
           "alt": "Lamia Akter Sharifa receiving recognition at the Agent X Prize Giving Ceremony",
           "cap": "Receiving the Agent X recognition award on stage at the Prize Giving Ceremony at Daffodil International University."
         },
         {
-          "src": "static/img/agentx-team.jpg",
+          "src": "static/img/agentx-team.webp",
           "alt": "Lamia Akter Sharifa with fellow participants on stage at Agent X",
           "cap": "On stage with fellow participants at Agent X: An AI Prompting Competition (16 November 2025)."
         },
         {
-          "src": "static/img/agentx-group.jpg",
+          "src": "static/img/agentx-group.webp",
           "alt": "Finalists group photo at the Agent X Prize Giving Ceremony",
           "cap": "Finalists and organizers at the Agent X Prize Giving Ceremony · Powered by Microsoft & NetCom Learning."
         }
@@ -258,17 +264,17 @@
     "tagline": "Ask me anything about Lamia",
     "greeting": "I know this whole site. Ask me about Lamia, in English or বাংলা.",
     "questions": [
-      {"ask": "What is ShasthoGrid?", "icon": "pulse"},
-      {"ask": "Which awards has Lamia won?", "icon": "trophy"},
-      {"ask": "Lamia কী কী স্কিল জানে?", "icon": "bloom"},
-      {"ask": "How can I get in touch?", "icon": "mail"}
+      {"ask": "What is ShasthoGrid?", "icon": "pulse", "answer": "**ShasthoGrid** is a clinical decision-support platform for Bangladesh, built by Lamia. It checks antibiotics against WHO guidance, scores how ill a patient is, and finds an ICU bed and matching blood. It even works offline, in Bangla and English!\n[[go:projects]]"},
+      {"ask": "Which awards has Lamia won?", "icon": "trophy", "answer": "Two lovely ones! Lamia came **3rd** at HACK THE VIBE 2026, solo, with ShasthoGrid. And in Agent X: The AI Challenge, Lamia placed **50th** at Daffodil International University.\n[[go:achievements]]"},
+      {"ask": "Lamia কী কী স্কিল জানে?", "icon": "bloom", "answer": "অনেক কিছু! Lamia ছয় দিকে কাজ করে: Frontend, Backend, Data & Infra, AI/ML, Research আর Leadership। টুলের মধ্যে আছে React, Next.js, Python, FastAPI, Go, Rust, PyTorch আর Figma।\n[[go:skills]]"},
+      {"ask": "How can I get in touch?", "icon": "mail", "answer": "That's easy! Write a message in the Contact section, or find Lamia on LinkedIn, GitHub and Facebook. Lamia is open to research, hackathons and collaborations.\n[[go:contact]]"}
     ]
   },
   "guide": [
-    { "ask": "Projects", "keys": ["project", "shasthogrid", "work", "built", "প্রজেক্ট", "কাজ"], "answer": "The featured work is in the Projects section. Use the arrows there, or drag, to see each one.", "go": "projects" },
+    { "ask": "Projects", "keys": ["project", "shasthogrid", "work", "built", "প্রজেক্ট", "কাজ"], "answer": "The featured work is in the Projects section.", "go": "projects" },
     { "ask": "Skills", "keys": ["skill", "tool", "stack", "tech", "স্কিল", "দক্ষতা"], "answer": "The Skills section is a flower with six petals. Pick one to see its skills and tools.", "go": "skills" },
     { "ask": "Experience", "keys": ["experience", "job", "role", "club", "অভিজ্ঞতা", "চাকরি"], "answer": "Roles and club work are on the timeline in the Experience section.", "go": "experience" },
     { "ask": "Achievements", "keys": ["award", "win", "won", "achievement", "hackathon", "prize", "পুরস্কার", "অর্জন"], "answer": "The awards and certificates are in the Achievements section, with photos.", "go": "achievements" },
-    { "ask": "Contact", "keys": ["contact", "touch", "email", "hire", "message", "cv", "যোগাযোগ", "ইমেইল"], "answer": "The quickest way is the message form in the Contact section. The email address is there too.", "go": "contact" }
+    { "ask": "Contact", "keys": ["contact", "touch", "email", "hire", "message", "cv", "যোগাযোগ", "ইমেইল"], "answer": "The quickest way is the message form in the Contact section.", "go": "contact" }
   ]
 }

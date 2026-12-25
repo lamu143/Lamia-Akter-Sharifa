@@ -47,6 +47,16 @@ func TestBriefKnowsTheSiteButNotTheSamples(t *testing.T) {
 	}
 }
 
+func TestCopyForVercelIsFresh(t *testing.T) {
+	content, err := os.ReadFile("../content.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(content) != string(Site) {
+		t.Error("assistant/site.json is old: run go run . -export dist")
+	}
+}
+
 func TestStreamsFromTheNextModelWhenOneIsBusy(t *testing.T) {
 	var asked struct {
 		Model string `json:"model"`

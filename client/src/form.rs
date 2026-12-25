@@ -116,15 +116,14 @@ impl Form {
     }
 
     fn prepare(&self, message: &Message) -> Option<()> {
-        let to = self.form.get_attribute("data-email")?;
         let letter = message.letter();
         id::<HtmlElement>("readyText")?.set_text_content(Some(&letter));
         let subject = js_sys::encode_uri_component(&format!("Hello from {}", message.name));
-        attr(
-            &id::<HtmlElement>("mailLink")?,
-            "href",
-            &format!("mailto:{to}?subject={subject}&body={}", js_sys::encode_uri_component(&letter)),
-        );
+        // There is no such link while the site has no address of its own.
+        if let (Some(link), Some(to)) = (id::<HtmlElement>("mailLink"), self.form.get_attribute("data-email")) {
+            let body = js_sys::encode_uri_component(&letter);
+            attr(&link, "href", &format!("mailto:{to}?subject={subject}&body={body}"));
+        }
         id::<HtmlElement>("ready")?.set_hidden(false);
         run_size();
         Some(())

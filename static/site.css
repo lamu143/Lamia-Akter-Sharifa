@@ -2059,6 +2059,27 @@ html:has(dialog[open]) .cursor{opacity:0}
 }
 @media (prefers-reduced-motion:reduce){.wreath,.wreath g{animation:none}}
 
+/* ---- Calm sections, and one project that has the stage to itself ---- */
+.sec{padding-block:clamp(26px,3.2vw,46px)}
+.sec-head{padding-block:clamp(18px,2.2vw,28px);margin-bottom:clamp(18px,2.2vw,28px)}
+.glow-line{height:64px}
+.feature{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);align-items:center;gap:clamp(24px,3.4vw,48px);padding:clamp(16px,2vw,26px);border-radius:36px;background:radial-gradient(90% 420px at 0 0,color-mix(in srgb,var(--w-rose) 14%,transparent),transparent 72%),radial-gradient(80% 420px at 100% 100%,color-mix(in srgb,var(--w-magenta) 12%,transparent),transparent 72%),var(--bg3);box-shadow:inset 0 0 0 1px var(--line-hi),0 24px 60px -22px var(--a1-glow-hi)}
+.feature-shot{overflow:hidden;border-radius:22px;box-shadow:0 0 0 1px var(--line-hi),0 18px 40px -14px rgba(40,14,18,.5)}
+.feature-shot img{display:block;width:100%;height:auto}
+.feature-copy{display:grid;justify-items:start;gap:14px;padding:6px clamp(4px,1.4vw,18px) 6px 0}
+.feature-copy h3{margin:0;color:var(--head);font:400 clamp(2.1rem,3.4vw,2.9rem)/1.05 var(--f-display)}
+.feature-copy p{margin:0;line-height:1.65}
+.feature-points{display:grid;gap:9px;margin:2px 0;padding:0;list-style:none}
+.feature-points li{position:relative;padding-left:26px;line-height:1.5}
+.feature-points li::before{content:"";position:absolute;left:1px;top:.45em;width:14px;height:10px;border-radius:0 100% 0 100%;background:var(--rose)}
+.feature-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+@media (max-width:860px){
+  .feature{grid-template-columns:minmax(0,1fr);border-radius:28px}
+  .feature-copy{padding:4px 6px 10px}
+}
+/* On a phone the flower steps back a little, so it covers less of the text */
+@media (max-width:600px){body .safu-fab{width:54px;height:54px}}
+
 /* ---- Safu, the assistant: a flower with a face, living in a small garden. client/src/safu.rs turns its face ---- */
 :root{--flower:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(0 50 50)'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(45 50 50)'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(90 50 50)'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(135 50 50)'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(180 50 50)'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(225 50 50)'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(270 50 50)'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(315 50 50)'/%3E%3Ccircle cx='50' cy='50' r='26'/%3E%3C/svg%3E");
   --spring:cubic-bezier(.3,1.5,.4,1);--calm:cubic-bezier(.22,1,.36,1);
