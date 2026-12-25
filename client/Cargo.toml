@@ -1,0 +1,27 @@
+[package]
+name = "client"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dependencies.web-sys]
+version = "0.3"
+features = [
+  "Clipboard", "CssStyleDeclaration", "Document", "FontFaceSet", "DomRect", "DomTokenList", "Element", "Event",
+  "EventTarget", "Headers", "HtmlButtonElement", "HtmlDialogElement", "HtmlElement", "HtmlFormElement",
+  "HtmlImageElement", "HtmlInputElement", "HtmlTextAreaElement", "IntersectionObserver",
+  "IntersectionObserverEntry", "IntersectionObserverInit", "KeyboardEvent", "Location", "MediaQueryList",
+  "MouseEvent", "Navigator", "Node", "NodeList", "PointerEvent", "ReadableStream",
+  "ReadableStreamDefaultReader", "RequestInit", "Response", "ScrollBehavior",
+  "ScrollToOptions", "Text", "ScrollIntoViewOptions", "Storage", "TextDecodeOptions",
+  "TextDecoder", "Window",
+]

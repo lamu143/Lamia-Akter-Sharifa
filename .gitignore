@@ -1,0 +1,8 @@
+/target
+/data
+/portfolio
+.env
+.backup
+.playwright-mcp
+.DS_Store
+.vercel

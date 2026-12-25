@@ -1,0 +1,4 @@
+# Built files and the borrowed design stylesheet are not hand-written code here.
+static/** linguist-generated
+dist/** linguist-generated
+source/style.css linguist-vendored

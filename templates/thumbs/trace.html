@@ -1,0 +1,10 @@
+{{define "thumb-trace"}}<div class="thumb" aria-hidden="true">
+<span class="th-label">sample trace · GET /orders</span>
+<div class="flame">
+<div class="fr"><span class="fb" style="--x:0%;--w:100%;--c:var(--fl-a)">GET /orders · sample</span></div>
+<div class="fr"><span class="fb" style="--x:0%;--w:12%;--c:var(--fl-c)">auth</span><span class="fb" style="--x:12.6%;--w:61.8%;--c:var(--fl-b)">db.query · sample</span><span class="fb" style="--x:75%;--w:25%;--c:var(--fl-a)">render</span></div>
+<div class="fr"><span class="fb" style="--x:12.6%;--w:13.8%;--c:var(--fl-c)">pool</span><span class="fb hot" style="--x:27%;--w:47.4%;--c:var(--fl-hot)">SELECT orders · sample</span><span class="fb" style="--x:75%;--w:12%;--c:var(--fl-c)">json</span></div>
+<div class="fr"><span class="fb hot" style="--x:27%;--w:36%;--c:var(--fl-hot)">slow query · sample</span></div>
+</div>
+{{template "chip" .}}</div>
+{{end}}

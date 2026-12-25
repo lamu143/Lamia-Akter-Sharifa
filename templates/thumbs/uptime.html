@@ -1,0 +1,9 @@
+{{define "thumb-uptime"}}<div class="thumb" style="--tint:var(--ok)" aria-hidden="true">
+<div class="up">
+<div class="up-top"><span>Sample endpoint</span><b>Illustrative status</b></div>
+<div class="bars"><i style="--at:17"></i><i class="bad" style="--at:24"></i></div>
+<div class="up-axis"><span>Earlier</span><span>Now</span></div>
+<svg class="spark" viewBox="0 0 200 40" preserveAspectRatio="none"><polyline points="0,28 12,26 24,30 36,22 48,24 60,18 72,26 84,20 96,24 108,8 120,22 132,20 144,24 156,18 168,22 180,16 200,20"/></svg>
+</div>
+{{template "chip" .}}</div>
+{{end}}

@@ -1,0 +1,358 @@
+{{define "ic"}}<svg class="ic" aria-hidden="true"><use href="#i-{{.}}"/></svg>{{end}}
+
+{{define "divider"}}<div class="glow-line" aria-hidden="true"><span class="glow-dot">{{template "ic" .}}</span></div>{{end}}
+
+{{define "chip"}}{{with .Chip}}<span class="map-chip"><i></i>{{.}}</span>{{end}}{{end}}
+
+{{define "tags"}}{{with .}}<ul class="tags">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}{{end}}
+
+{{define "avatar"}}<img src="static/img/portrait-small.jpg" alt="" width="28" height="28" loading="lazy" decoding="async">{{end}}
+
+{{define "head"}}<div class="sec-head">
+<div class="ghost" aria-hidden="true"><span>{{.ghost}}</span></div>
+<span class="eyebrow reveal">{{.eyebrow}}</span>
+<h2 class="reveal" style="--d:100ms">{{with .plain}}{{.}} {{end}}<em>{{.accent}}</em></h2>
+{{with .sub}}<p class="sec-sub reveal" style="--d:160ms">{{.}}</p>{{end}}
+</div>{{end}}
+
+{{define "brand"}}<span class="brand-mark" aria-hidden="true"><svg class="brand-svg" viewBox="0 0 64 64" width="31" height="31"><defs><linearGradient id="bmSp" x1=".6" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="var(--mark-sp-a)"/><stop offset="1" stop-color="var(--mark-sp-b)"/></linearGradient><linearGradient id="bmTl" x1="0" y1=".3" x2="1" y2=".6"><stop offset="0" stop-color="var(--mark-tl-a)"/><stop offset=".45" stop-color="var(--mark-tl-m)"/><stop offset="1" stop-color="var(--mark-tl-b)"/></linearGradient><linearGradient id="bmOrb" x1="0" y1=".5" x2="1" y2=".5"><stop offset="0" stop-color="var(--mark-orb-a)" stop-opacity="0"/><stop offset=".16" stop-color="var(--mark-orb-a)"/><stop offset=".55" stop-color="var(--mark-orb-m)"/><stop offset="1" stop-color="var(--mark-orb-b)"/></linearGradient></defs><ellipse cx="32" cy="31" rx="25" ry="8.5" transform="rotate(-12 32 31)" fill="none" stroke="var(--mark-orbit-back)" stroke-width="1.6" stroke-opacity="var(--mark-orbit-back-op)"/><circle cx="46" cy="12.6" r="1.5" fill="var(--mark-star-a)"/><circle cx="51" cy="15.4" r="1.9" fill="var(--mark-star-b)"/>{{if eq .Person.Initial "L"}}<path d="M30.5 10.5C35 9 39.2 10.6 38 15C35.6 24 30.4 34 26.6 43.2C24.6 45.6 21 46 18.6 44.4C23.6 35 28.2 25 30.6 16.4C31.2 13.8 31 12 30.5 10.5Z" fill="url(#bmSp)"/><path d="M18.6 44.4C22.5 40.6 28 40.6 33.4 43.6C39.4 47 45.6 47.4 52.4 41.2C50.4 49.4 42 54.4 33.4 50.6C28 48.2 22.6 47.4 17 50.6C15.4 48.6 16.4 46 18.6 44.4Z" fill="url(#bmTl)"/>{{else}}<text class="brand-letter" x="29" y="45" text-anchor="middle">{{.Person.Initial}}</text>{{end}}<g transform="rotate(-12 32 31)"><path class="bm-orbit-f" d="M55.2 27.83A25 8.5 0 0 1 7.8 33.13" fill="none" stroke="url(#bmOrb)" stroke-width="1.9" stroke-linecap="round"/><g class="bm-spark"><circle cx="53.2" cy="26.2" r="5" fill="var(--mark-spark-halo)"/><circle cx="53.2" cy="26.2" r="2.9" fill="var(--mark-spark)"/><circle cx="52.6" cy="25.5" r="1.1" fill="#FFFDF8"/></g></g></svg></span><span class="brand-name"><b class="bn-first">{{.Person.First}}</b> <em class="bn-last grad">{{.Person.Last}}</em></span>{{end}}
+
+{{define "nav"}}<header class="nav" id="nav">
+<div class="nav-in">
+<a class="brand" href="#hero" aria-label="{{.Person.Name}}, home">{{template "brand" .}}</a>
+<nav class="nav-pill" id="navPill" aria-label="Sections">
+<span class="nav-ind" id="navInd" aria-hidden="true"></span>
+<ul class="nav-links" id="navLinks">
+<li><a href="#hero" class="active" aria-current="true">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#research">Research</a></li>
+<li><a href="#achievements">Achievements</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#education">Education</a></li>
+<li class="nav-mobile-contact"><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+<div class="nav-right">
+<button class="sq-btn" id="themeBtn" type="button" aria-label="Switch to dark theme"><svg class="ic i-sun"><use href="#i-sun"/></svg><svg class="ic i-moon"><use href="#i-moon"/></svg></button>
+<a class="hire" id="hireBtn" data-stage="idle" href="#contact" aria-label="Hire me"><span class="hire-rest"><i class="dot-live" aria-hidden="true"></i>Hire Me <span class="hire-arr" aria-hidden="true">→</span></span><span class="hire-stage" aria-hidden="true"><span class="hire-av">{{template "avatar"}}</span><span class="hire-plus">+</span><span class="hire-you">YOU</span><span class="hire-msg"><span>Start</span><span>a</span><span>Build</span>{{template "ic" "arrow"}}</span></span></a>
+<button class="sq-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navPill" aria-label="Open menu"><svg class="ic i-bars"><use href="#i-bars"/></svg><svg class="ic i-x"><use href="#i-x"/></svg></button>
+</div>
+</div>
+</header>{{end}}
+
+{{define "wreath"}}<svg class="wreath" viewBox="0 0 400 400"><g class="wr-back"><ellipse cx="200" cy="62" rx="46" ry="62" fill="url(#wrPink)" transform="rotate(18 200 200)"/><ellipse cx="200" cy="62" rx="46" ry="62" fill="url(#wrMag)" transform="rotate(54 200 200)"/><ellipse cx="200" cy="62" rx="46" ry="62" fill="url(#wrOrc)" transform="rotate(90 200 200)"/><ellipse cx="200" cy="62" rx="46" ry="62" fill="url(#wrPeri)" transform="rotate(126 200 200)"/><ellipse cx="200" cy="62" rx="46" ry="62" fill="url(#wrOrc)" transform="rotate(162 200 200)"/><ellipse cx="200" cy="62" rx="46" ry="62" fill="url(#wrMag)" transform="rotate(198 200 200)"/><ellipse cx="200" cy="62" rx="46" ry="62" fill="url(#wrPink)" transform="rotate(234 200 200)"/><ellipse cx="200" cy="62" rx="46" ry="62" fill="url(#wrCor)" transform="rotate(270 200 200)"/><ellipse cx="200" cy="62" rx="46" ry="62" fill="url(#wrGold)" transform="rotate(306 200 200)"/><ellipse cx="200" cy="62" rx="46" ry="62" fill="url(#wrCor)" transform="rotate(342 200 200)"/></g><g class="wr-front"><ellipse cx="200" cy="74" rx="44" ry="58" fill="url(#wrPink)" transform="rotate(0 200 200)"/><ellipse cx="200" cy="74" rx="44" ry="58" fill="url(#wrMag)" transform="rotate(36 200 200)"/><ellipse cx="200" cy="74" rx="44" ry="58" fill="url(#wrOrc)" transform="rotate(72 200 200)"/><ellipse cx="200" cy="74" rx="44" ry="58" fill="url(#wrPeri)" transform="rotate(108 200 200)"/><ellipse cx="200" cy="74" rx="44" ry="58" fill="url(#wrOrc)" transform="rotate(144 200 200)"/><ellipse cx="200" cy="74" rx="44" ry="58" fill="url(#wrMag)" transform="rotate(180 200 200)"/><ellipse cx="200" cy="74" rx="44" ry="58" fill="url(#wrPink)" transform="rotate(216 200 200)"/><ellipse cx="200" cy="74" rx="44" ry="58" fill="url(#wrCor)" transform="rotate(252 200 200)"/><ellipse cx="200" cy="74" rx="44" ry="58" fill="url(#wrGold)" transform="rotate(288 200 200)"/><ellipse cx="200" cy="74" rx="44" ry="58" fill="url(#wrCor)" transform="rotate(324 200 200)"/><path d="M200 56C202 46 200 38 200 28" transform="rotate(0 200 200)"/><path d="M200 56C198 46 200 38 200 28" transform="rotate(36 200 200)"/><path d="M200 56C202 46 200 38 200 28" transform="rotate(72 200 200)"/><path d="M200 56C198 46 200 38 200 28" transform="rotate(108 200 200)"/><path d="M200 56C202 46 200 38 200 28" transform="rotate(144 200 200)"/><path d="M200 56C198 46 200 38 200 28" transform="rotate(180 200 200)"/><path d="M200 56C202 46 200 38 200 28" transform="rotate(216 200 200)"/><path d="M200 56C198 46 200 38 200 28" transform="rotate(252 200 200)"/><path d="M200 56C202 46 200 38 200 28" transform="rotate(288 200 200)"/><path d="M200 56C198 46 200 38 200 28" transform="rotate(324 200 200)"/></g></svg>{{end}}
+
+{{define "hero"}}<section class="hero wrap" id="hero">
+<div class="hero-head">
+<span class="badge reveal" style="--d:80ms"><i class="dot-live"></i>{{.Person.Status}}</span>
+<h1 class="hero-name reveal" style="--d:190ms">{{.Person.First}} <span class="grad">{{.Person.Last}}</span></h1>
+</div>
+<div class="hero-stage">
+<div class="hero-left">
+<p class="typed-line reveal" style="--d:300ms"><span class="sr-only">{{range .Hero.Typed}}{{.}}. {{end}}</span><span aria-hidden="true"><span id="typed" data-lines="{{json .Hero.Typed}}">{{index .Hero.Typed 0}}</span><span class="caret"></span></span></p>
+<p class="hero-copy reveal" style="--d:440ms">{{rich .Hero.Copy}}</p>
+<p class="roles reveal" style="--d:580ms">{{range $i, $r := .Hero.Roles}}{{if $i}} <b aria-hidden="true">·</b> {{end}}<span><svg class="role-mark" aria-hidden="true"><use href="#i-{{$r.Icon}}"/></svg>{{$r.Label}}</span>{{end}}</p>
+<div class="reveal" style="--d:630ms"><a class="btn btn-grad cta-collab" id="heroCta" href="#contact" aria-label="Let's collaborate, go to the contact section"><span class="cta-rest">Let's Collaborate {{template "ic" "arrow"}}</span><span class="cta-hover" aria-hidden="true"><span class="cta-pair"><span class="cta-av">{{template "avatar"}}</span><span class="cta-you">YOU</span></span><span class="cta-msg">Build Together</span>{{template "ic" "arrow"}}</span></a></div>
+</div>
+<figure class="hero-figure is-portrait">
+<span class="sun-wrap" aria-hidden="true"><span class="sun-glow"></span>{{template "wreath"}}</span>
+<span class="portrait-ring"><img class="portrait" src="static/img/portrait.jpg?v={{.Version}}" alt="Portrait of {{.Person.Name}}" width="920" height="920" fetchpriority="high" decoding="async"><img class="portrait portrait-light" src="static/img/portrait-light.jpg?v={{.Version}}" alt="" width="920" height="920" decoding="async"></span>
+</figure>
+<ul class="hero-facts reveal" style="--d:680ms" aria-label="Highlights">{{range .Hero.Facts}}
+<li><a href="{{.Link}}"><span class="fact-ic">{{template "ic" .Icon}}</span><span><b>{{.Title}}</b><small>{{.Text}}</small></span></a></li>{{end}}
+</ul>
+<div class="follow-rail reveal" style="--d:740ms">
+<span class="follow-label">Follow</span><span class="follow-line" aria-hidden="true"></span>
+{{range .Socials}}<a class="rail-btn" href="{{.URL}}" target="_blank" rel="noopener" aria-label="{{.Name}}">{{template "ic" .Icon}}</a>
+{{end}}</div>
+</div>
+</section>{{end}}
+
+{{define "about"}}<section class="sec" id="about">
+<div class="wrap">
+{{template "head" dict "ghost" "About" "eyebrow" "Who I am" "plain" "About" "accent" "Me"}}
+<div class="about">
+<div class="about-text reveal from-left">
+<p class="about-lead">{{rich .About.Lead}}</p>
+<ul class="focus-chips" aria-label="Focus areas">{{range .About.Chips}}<li>{{template "ic" .Icon}}{{.Label}}</li>{{end}}</ul>
+<dl class="stats">{{range .About.Stats}}<div><dt>{{.Label}}</dt><dd class="grad">{{.Value}}</dd></div>{{end}}</dl>
+<div class="about-more" id="aboutMore" hidden>
+<p>{{rich .About.More}}</p>
+<dl class="info">{{range .About.Info}}<div><dt>{{.K}}</dt><dd>{{.V}}</dd></div>{{end}}<div class="info-wide"><dt>Email</dt><dd>{{.Person.Email}}</dd></div></dl>
+</div>
+<button class="btn btn-line btn-sm" type="button" data-toggle="aboutMore" data-more="View Details" data-less="Show Less" aria-expanded="false" aria-controls="aboutMore"><span class="lbl">View Details</span><svg class="ic ic-chev"><use href="#i-chev"/></svg></button>
+</div>
+<div class="about-card reveal from-right">
+<figure class="code" aria-label="Profile summary written as code">
+<div class="code-bar"><span class="dots" aria-hidden="true"><b></b><b></b><b></b></span><span class="code-tab">profile.rs</span><span class="code-lang">Rust</span></div>
+<pre><code><span class="l"><span class="tc">// the short version</span></span>
+<span class="l"><span class="tk">let</span> me = {{.Person.ClassName}} {</span>
+<span class="l">    name: <span class="ts">"{{.Person.Name}}"</span>,</span>
+<span class="l">    role: <span class="ts">"<span id="roleTyped" data-lines="{{json (labels .Hero.Roles)}}">{{.Person.Title}}</span><span class="tcaret" aria-hidden="true"></span>"</span>,</span>
+<span class="l">    based: <span class="ts">"{{.Person.City}}"</span>,</span>
+<span class="l">    builds: {{list .About.Builds}},</span>
+<span class="l">    learning: {{list .About.Learning}},</span>
+<span class="l">    open_to: {{list .About.OpenTo}},</span>
+<span class="l">    says_hello_back: <span class="tn">true</span>,</span>
+<span class="l">};</span>
+<span class="l"></span>
+<span class="l">me.<span class="tk">build</span>(<span class="ts">"something good"</span>)<span class="tk">?</span>;</span></code></pre>
+</figure>
+<a class="cv-badge" href="{{or .Person.CVURL "#contact"}}"><span class="cv-ic">{{template "ic" "download"}}</span><span><b>Request CV</b><small>Get my resume</small></span></a>
+</div>
+<figure class="pond reveal" aria-labelledby="qTitle">
+<canvas class="pond-water" id="ripple" width="288" height="112" aria-hidden="true"></canvas>
+<div class="pond-copy">
+<h3 id="qTitle">Built with Go and Rust</h3>
+<p>A Go server writes this page. Rust, compiled to WebAssembly, runs everything that moves on it, from the menu to the skill flower.</p>
+<p>A few lines of Zig work out the water. Move across it to make waves, and the lilies will ride them.</p>
+<p>The more code in a language, the bigger its lily.</p>
+</div>
+<ul class="pond-lilies" aria-label="Share of program code by language">{{range .Langs}}
+<li style="--s:{{.Size}}"><span class="lily">{{template "lily"}}</span><span class="lily-tag"><b>{{.Share}}</b> {{.Name}}</span></li>{{end}}
+</ul>
+</figure>
+</div>
+</div>
+</section>{{end}}
+
+{{define "ticker"}}<div class="track">{{range .}}<span class="tech"><b class="logo"><img src="{{icon .Icon}}" alt="" width="22" height="22" decoding="async"></b>{{.Name}}</span>{{end}}</div>{{end}}
+
+{{define "skills"}}<section class="sec" id="skills">
+<div class="wrap">
+{{template "head" dict "ghost" "Skills" "eyebrow" "What I do" "plain" "My" "accent" "Skills" "sub" "Six petals, one for each side of my work. Scroll and the flower turns to show them all."}}
+</div>
+<div class="ticker reveal">{{template "ticker" .TickerOne}}</div>
+<div class="ticker rev reveal" style="--d:120ms">{{template "ticker" .TickerTwo}}</div>
+<div class="wrap">
+<div class="bloom-track" id="bloomTrack">
+<div class="bloom" role="group" aria-label="Skills">
+{{range $i, $s := .Skills}}<input class="bloom-pick" type="radio" name="skill" id="skill-{{$i}}"{{if not $i}} checked{{end}}>
+{{end}}<div class="bloom-flower reveal" id="bloom">
+<div class="bloom-turn">
+<svg class="bloom-back" viewBox="0 0 600 600" aria-hidden="true"><defs><path id="sepal" d="M312 300C350 262 440 236 500 250C540 260 566 280 578 300C566 320 540 340 500 350C440 364 350 338 312 300Z"/></defs>{{range $i, $s := .Skills}}<use href="#sepal" transform="rotate({{add 30 (mul $i 60)}} 300 300)"/>{{end}}</svg>
+{{range $i, $s := .Skills}}<label class="petal" for="skill-{{$i}}" style="--i:{{$i}};--h:{{color $s.Color}}">
+<svg class="petal-leaf" viewBox="0 0 240 200" aria-hidden="true"><defs><radialGradient id="petal{{$i}}" gradientUnits="userSpaceOnUse" cx="20" cy="100" r="225"><stop class="petal-in" offset=".1"/><stop class="petal-out" offset="1"/></radialGradient></defs><path class="petal-shape" fill="url(#petal{{$i}})" d="M10 100C30 58 84 20 140 14C170 10 196 22 212 48C222 64 231 82 237 99C231 118 224 134 214 150C198 176 172 190 142 186C86 180 32 144 10 100Z"/><path class="petal-sheen" d="M26 90C52 56 96 28 142 22C168 19 190 30 204 52C186 40 162 38 138 42C96 48 56 66 26 90Z"/><path class="petal-veins" d="M24 100C70 97 150 97 222 100M30 95C70 68 130 48 190 48M30 105C70 132 130 152 190 152M27 97C80 80 150 70 212 74M27 103C80 120 150 130 212 126"/></svg>
+<span class="petal-face">{{draw (printf "art-%d" (add $i 1)) nil}}<span>{{$s.Short}}</span></span>
+</label>
+{{end}}<svg class="bloom-heart" viewBox="0 0 100 100" aria-hidden="true"><circle class="heart-disc" cx="50" cy="50" r="34"/><circle class="heart-pollen" cx="50" cy="50" r="40"/><circle class="heart-pollen" cx="50" cy="50" r="27"/><circle class="heart-pollen" cx="50" cy="50" r="14"/></svg>
+</div>
+</div>
+<div class="bloom-side">
+{{range $s := .Skills}}<article class="bloom-panel" style="--h:{{color $s.Color}}">
+<h3>{{$s.Name}}</h3>
+<ul class="bloom-points">{{range $n, $p := $s.Points}}<li style="--n:{{$n}}">{{$p}}</li>{{end}}</ul>
+<p>Works with</p>
+<ul class="bloom-tools">{{range $n, $t := $s.Tools}}<li style="--n:{{$n}}">{{with logo $t $s.Logos}}<b><img src="{{icon .}}" alt="" width="20" height="20" decoding="async" loading="lazy"></b>{{end}}{{$t}}</li>{{end}}</ul>
+</article>
+{{end}}</div>
+</div>
+</div>
+</div>
+</section>{{end}}
+
+{{define "project"}}<article class="proj-card" style="--tint:{{color .p.Tint}}">
+{{if .p.Image}}<div class="thumb th-shot"><img src="{{.p.Image}}" alt="{{.p.Alt}}" width="1440" height="810" loading="lazy" decoding="async">{{template "chip" .p}}</div>{{else}}{{draw (printf "thumb-%s" .p.Thumb) .p}}{{end}}
+<div class="pc-body">
+<div class="pc-top"><span class="pc-num">{{num .n}}</span><div class="pc-actions">{{with .p.Code}}<a class="pc-ico" href="{{.}}" target="_blank" rel="noopener" aria-label="{{$.p.Name}} source code">{{template "ic" "github"}}</a>{{end}}{{with .p.Live}}<a class="pc-view" href="{{.}}" target="_blank" rel="noopener" aria-label="Open {{$.p.Name}}">{{template "ic" "arrow"}}View Site</a>{{end}}</div></div>
+<h3>{{.p.Name}}</h3>
+<p class="pc-meta">{{.p.Meta}}</p>
+<p class="pc-desc">{{rich .p.Desc}}</p>
+{{template "tags" .p.Tags}}
+</div>
+</article>{{end}}
+
+{{define "projects"}}<section class="sec" id="projects">
+<div class="wrap">
+{{template "head" dict "ghost" "Projects" "eyebrow" "What I've built" "plain" "My" "accent" "Projects" "sub" .ProjectsIntro}}
+<div class="proj-bar reveal" style="--d:200ms">
+<span class="proj-hint">Drag, scroll, or step through featured builds</span>
+<div class="proj-nav" aria-label="Featured projects pagination">
+<span class="proj-idx" id="projIdx" aria-live="polite">01 / {{num (add (len .Projects) -1)}}</span>
+<button class="sq-btn proj-step" id="projPrev" type="button" aria-label="Previous project" disabled><svg class="ic proj-ic-flip"><use href="#i-arrow-r"/></svg></button>
+<button class="sq-btn proj-step" id="projNext" type="button" aria-label="Next project">{{template "ic" "arrow-r"}}</button>
+</div>
+</div>
+</div>
+<div class="proj-row reveal" id="projRow1" tabindex="0" role="region" aria-label="Featured projects"><div class="track">
+{{range $i, $p := .Projects}}{{template "project" dict "p" $p "n" $i}}
+{{end}}</div></div>
+{{if .MoreProjects}}<div class="proj-row" id="projRow2" tabindex="0" role="region" aria-label="More projects" hidden><div class="track">
+{{range $i, $p := .MoreProjects}}{{template "project" dict "p" $p "n" (add $i (len $.Projects))}}
+{{end}}</div></div>
+<div class="proj-foot"><button class="btn btn-grad" type="button" data-toggle="projRow2" data-more="Show More Projects" data-less="Show Fewer Projects" aria-expanded="false" aria-controls="projRow2"><span class="lbl">Show More Projects</span><svg class="ic ic-chev"><use href="#i-chev"/></svg></button></div>{{end}}
+</section>{{end}}
+
+{{define "research"}}<section class="sec" id="research">
+<div class="wrap">
+{{template "head" dict "ghost" "Research" "eyebrow" "What I'm exploring" "plain" "My" "accent" "Research"}}
+<p class="rs-intro reveal">{{rich .ResearchIntro}}</p>
+<div class="rs-grid">
+{{range $i, $t := .Research}}<article class="rs-card reveal" style="--c:{{tint $t.Tint}};--c-ink:{{ink $t.Tint}};--tint:{{tint $t.Tint}};--tint2:var(--a2);--d:{{delay $i 120}}">
+<div class="rs-top"><span class="rs-ic" aria-hidden="true">{{template "ic" $t.Icon}}</span><span class="tl-date"><i></i>{{$t.Date}}</span></div>
+<h3>{{$t.Name}}</h3>
+<p class="rs-desc">{{rich $t.Desc}}</p>
+{{template "tags" $t.Tags}}
+{{with $t.Link}}<a class="rs-link" href="{{.}}"{{if external .}} target="_blank" rel="noopener"{{end}}>{{or $t.Text "Read more"}}{{template "ic" "arrow-r"}}</a>{{end}}
+</article>
+{{end}}</div>
+<div class="rs-cta reveal">
+<span class="rs-cta-ic" aria-hidden="true">{{template "ic" "flask"}}</span>
+<div class="rs-cta-txt"><h3>Open to research <em>collaboration</em></h3><p>Working on something close to this and need a hand? I'd love to hear about it.</p></div>
+<a class="btn btn-grad" href="#contact">Let's talk {{template "ic" "arrow"}}</a>
+</div>
+</div>
+</section>{{end}}
+
+{{define "achievements"}}<section class="sec" id="achievements">
+<div class="wrap">
+{{template "head" dict "ghost" "Wins" "eyebrow" "My wins" "plain" "" "accent" "Achievements" "sub" .AchievementsIntro}}
+<div class="ach-grid">
+{{range $i, $a := .Achievements}}<div class="ach-cell ach-feature reveal" style="--i:{{$i}}"><article class="ach" data-set data-date="{{$a.Date}}" data-badge="{{$a.Badge}}" data-level="{{$a.Level}}" data-big="{{$a.Big}}">
+{{if $a.Photos}}{{$p := index $a.Photos 0}}<button class="ach-photo" type="button" data-photo="{{$p.Src}}" data-cap="{{$p.Cap}}" data-alt="{{$p.Alt}}" aria-label="Open the photo gallery for {{$a.Name}}"><img src="{{$p.Src}}" alt="" loading="lazy" decoding="async">{{template "medal" $a}}<span class="ach-photo-hint">View {{len $a.Photos}} photo{{if gt (len $a.Photos) 1}}s{{end}}</span></button>
+{{else}}<div class="ach-photo ach-blank">{{template "medal" $a}}</div>{{end}}
+<div class="ach-body">
+<div class="ach-meta"><span class="ach-date">{{template "ic" "cal"}}{{$a.Date}}</span><span class="ach-badge">{{$a.Badge}}</span></div>
+<h3>{{$a.Name}}</h3>
+<p class="ach-desc ach-preview">{{rich $a.Desc}}</p>
+{{with $a.Team}}<p class="ach-team">{{rich .}}</p>{{end}}
+{{if gt (len $a.Photos) 1}}<ul class="ach-gallery" aria-label="More photos">{{range slice $a.Photos 1}}<li><button type="button" data-photo="{{.Src}}" data-cap="{{.Cap}}" data-alt="{{.Alt}}" aria-label="View photo: {{.Alt}}"><img src="{{.Src}}" alt="{{.Alt}}" loading="lazy" decoding="async"></button></li>{{end}}</ul>{{end}}
+<div class="ach-actions"><button class="ach-btn" type="button" data-ach-open>Details &amp; Gallery {{template "ic" "arrow-r"}}</button></div>
+<div class="ach-full-data" hidden><div class="ach-full-desc">{{rich $a.Desc}}</div>{{with $a.Team}}<div class="ach-full-team">{{rich .}}</div>{{end}}</div>
+</div>
+</article></div>
+{{end}}</div>
+</div>
+</section>{{end}}
+
+{{define "medal"}}<span class="ach-photo-txt"><span class="big">{{.Big}}</span><span class="cap">{{.Cap}}</span></span><span class="ach-photo-level"><i aria-hidden="true"></i>{{.Level}}</span>{{end}}
+
+{{define "experience"}}<section class="sec" id="experience">
+<div class="wrap">
+{{template "head" dict "ghost" "Journey" "eyebrow" "My journey" "plain" "My" "accent" "Experience" "sub" .ExperienceIntro}}
+<div class="tl" id="tl">
+<div class="tl-rail" aria-hidden="true"><span class="tl-fill" id="tlFill"></span><span class="tl-bead"></span></div>
+{{range $i, $j := .Experience}}<article class="tl-item" style="--c:{{tint $j.Tint}};--c-ink:{{ink $j.Tint}}">
+<div class="tl-node" aria-hidden="true">{{template "ic" $j.Icon}}</div>
+<div class="tl-side" aria-hidden="true">{{$j.Year}}</div>
+<div class="tl-card reveal {{side $i}}"><div class="tl-block">
+<div class="tl-top"><span class="cat">{{$j.Cat}}</span><span class="tl-date"><i></i>{{$j.Date}}</span></div>
+<h3>{{$j.Name}}</h3>
+<p class="tl-org">{{$j.Org}}</p>
+<ul class="pts">{{range $j.Points}}<li>{{rich .}}</li>{{end}}</ul>
+{{template "tags" $j.Tags}}
+</div></div>
+</article>
+{{end}}</div>
+</div>
+</section>{{end}}
+
+{{define "education"}}<section class="sec" id="education">
+<div class="wrap">
+{{template "head" dict "ghost" "Study" "eyebrow" "Where I study" "plain" "My" "accent" "Education"}}
+{{range .Education}}<article class="edu reveal" style="--c:var(--a2);--c-ink:var(--a2-ink)">
+<div class="edu-logo">{{if .Logo}}<img src="{{.Logo}}" alt="{{.Name}} logo" width="256" height="256" loading="lazy" decoding="async">{{else}}<span class="edu-cap">{{template "ic" "cap"}}</span>{{end}}</div>
+<div class="edu-body">
+<div class="tl-top"><span class="cat">{{.Cat}}</span>{{with .Years}}<span class="tl-date"><i></i>{{.}}</span>{{end}}</div>
+<h3>{{.Name}} {{with .Abbr}}<span class="edu-abbr">{{.}}</span>{{end}}</h3>
+<p class="edu-degree">{{.Degree}}</p>
+<p class="edu-place">{{.Place}}</p>
+{{with study .}}<div class="edu-prog">
+<div class="edu-prog-top"><span>{{.Label}}</span><span>{{.Percent}}%</span></div>
+<div class="edu-bar" role="progressbar" aria-label="Degree progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{.Percent}}"><span style="--p:{{.Percent}}%"></span></div>
+</div>{{end}}
+</div>
+</article>{{end}}
+</div>
+</section>{{end}}
+
+{{define "contact"}}<section class="sec" id="contact">
+<div class="wrap">
+{{template "head" dict "ghost" "Contact" "eyebrow" "Say hello" "plain" "Get In" "accent" "Touch" "sub" .Contact.Sub}}
+<div class="contact">
+<div class="c-intro reveal from-left">
+<p>{{rich .Contact.Intro}}</p>
+<ul class="c-links">
+<li class="c-row"><span class="c-ic">{{template "ic" "mail"}}</span><span class="c-txt"><small>Email</small><a class="c-mail" href="mailto:{{.Person.Email}}">{{.Person.Email}}</a></span><button class="mini-btn" type="button" data-copy="{{.Person.Email}}">{{template "ic" "copy"}}<span>Copy</span></button></li>
+{{range .Socials}}<li><a class="c-row" href="{{.URL}}" target="_blank" rel="noopener"><span class="c-ic">{{template "ic" .Icon}}</span><span class="c-txt"><small>{{.Name}}</small><span>{{.Note}}</span></span><svg class="ic c-arrow"><use href="#i-arrow"/></svg></a></li>
+{{end}}</ul>
+</div>
+<form class="form reveal from-right" id="contactForm" method="post" action="/api/contact" data-email="{{.Person.Email}}"{{if .Static}} data-static{{end}}>
+<div class="row2">
+<div class="field"><label for="cf-name">Your name</label><input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Your name" required minlength="2" maxlength="120" aria-describedby="err-name"><span class="err" id="err-name" hidden></span></div>
+<div class="field"><label for="cf-email">Your email</label><input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="err-email"><span class="err" id="err-email" hidden></span></div>
+</div>
+<div class="field"><div class="field-head"><label for="cf-msg">Message</label><span class="cf-count" id="cfCount">0 / 10+ chars</span></div><textarea id="cf-msg" name="message" rows="5" required minlength="10" maxlength="2000" placeholder="What are you building, and how can I help?" aria-describedby="err-message"></textarea><span class="err" id="err-message" hidden></span></div>
+<div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn btn-grad cf-send" type="submit" id="cfSend"><span class="lbl">{{if .Static}}Prepare Message{{else}}Send Message{{end}}</span>{{template "ic" "send"}}</button>
+<p class="form-note" id="formNote" role="status">{{if .Sent}}Message sent. Thank you!{{end}}</p>
+<div class="ready" id="ready" hidden>
+<p><strong>Your message is ready.</strong> Copy it and send it to <span class="mono">{{.Person.Email}}</span>, or open it in your email app.</p>
+<pre class="ready-text" id="readyText"></pre>
+<div class="ready-actions"><button class="btn btn-grad btn-sm" type="button" id="copyMsg">{{template "ic" "copy"}}<span>Copy message</span></button><a class="btn btn-ghost btn-sm" id="mailLink" href="mailto:{{.Person.Email}}">Open email app</a></div>
+</div>
+</form>
+</div>
+</div>
+</section>{{end}}
+
+{{define "footer"}}<footer class="foot">
+<div class="foot-cta reveal">
+<div><h2>Let's work <em>Together</em></h2><p>Have a project in mind? Let's build something people love to use.</p></div>
+<a class="btn btn-grad" href="#contact">Get in touch {{template "ic" "arrow"}}</a>
+</div>
+<div class="foot-line" aria-hidden="true"></div>
+<div class="foot-in">
+<div class="foot-brand-col">
+<a class="foot-brand" href="#hero" aria-label="{{.Person.Name}}, back to top">{{template "brand" .}}</a>
+<p class="foot-brand-copy">{{.Person.Description}}</p>
+<a class="foot-brand-mail" href="mailto:{{.Person.Email}}">{{.Person.Email}}</a>
+</div>
+<nav aria-label="Footer">
+<h3>Navigation</h3>
+<ul><li><a href="#hero">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#research">Research</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+<div>
+<h3>Socials</h3>
+<ul>{{range .Socials}}<li><a href="{{.URL}}" target="_blank" rel="noopener">{{.Name}}</a></li>{{end}}<li><button class="f-link" type="button" data-copy="{{.Person.Email}}">Copy email address</button></li></ul>
+</div>
+<div>
+<h3>More</h3>
+<ul><li><a href="{{or .Person.CVURL "#contact"}}">Request my CV</a></li><li><button class="f-link" type="button" data-open-guide>Ask a quick question</button></li><li><a href="#hero">Back to top</a></li></ul>
+</div>
+<div class="clock-card">
+<h3>Local time · {{.Person.CityName}}</h3>
+<div class="clock"><i class="dot-live"></i><span class="grad" id="clock" data-zone="{{.Person.Timezone}}">{{if .Static}}--:--:--{{else}}{{.Now.Format "15:04:05"}}{{end}}</span></div>
+<p class="clock-date"><span id="clockDate">{{if .Static}}{{.Person.City}}{{else}}{{.Now.Format "Mon, 2 Jan 2006"}}{{end}}</span> · {{.Person.UTC}}</p>
+</div>
+</div>
+<div class="foot-bottom">© {{.Now.Year}} <span class="grad">{{.Person.Name}}</span>. All rights reserved.</div>
+</footer>{{end}}
+
+{{define "lily"}}<svg viewBox="0 0 120 120" aria-hidden="true"><path class="ly-pad" d="M60 60 112 36A57 57 0 1 1 92 13Z"/><path class="ly-vein" d="M60 60 60 113M60 60 14 88M60 60 8 48M60 60 38 10M60 60 104 92"/><g class="ly-out"><path d="M60 60C42 46 45 24 60 11 75 24 78 46 60 60Z" transform="rotate(0 60 60)"/><path d="M60 60C42 46 45 24 60 11 75 24 78 46 60 60Z" transform="rotate(40 60 60)"/><path d="M60 60C42 46 45 24 60 11 75 24 78 46 60 60Z" transform="rotate(80 60 60)"/><path d="M60 60C42 46 45 24 60 11 75 24 78 46 60 60Z" transform="rotate(120 60 60)"/><path d="M60 60C42 46 45 24 60 11 75 24 78 46 60 60Z" transform="rotate(160 60 60)"/><path d="M60 60C42 46 45 24 60 11 75 24 78 46 60 60Z" transform="rotate(200 60 60)"/><path d="M60 60C42 46 45 24 60 11 75 24 78 46 60 60Z" transform="rotate(240 60 60)"/><path d="M60 60C42 46 45 24 60 11 75 24 78 46 60 60Z" transform="rotate(280 60 60)"/><path d="M60 60C42 46 45 24 60 11 75 24 78 46 60 60Z" transform="rotate(320 60 60)"/></g><g class="ly-mid"><path d="M60 60C46 49 48 32 60 21 72 32 74 49 60 60Z" transform="rotate(20 60 60)"/><path d="M60 60C46 49 48 32 60 21 72 32 74 49 60 60Z" transform="rotate(65 60 60)"/><path d="M60 60C46 49 48 32 60 21 72 32 74 49 60 60Z" transform="rotate(110 60 60)"/><path d="M60 60C46 49 48 32 60 21 72 32 74 49 60 60Z" transform="rotate(155 60 60)"/><path d="M60 60C46 49 48 32 60 21 72 32 74 49 60 60Z" transform="rotate(200 60 60)"/><path d="M60 60C46 49 48 32 60 21 72 32 74 49 60 60Z" transform="rotate(245 60 60)"/><path d="M60 60C46 49 48 32 60 21 72 32 74 49 60 60Z" transform="rotate(290 60 60)"/><path d="M60 60C46 49 48 32 60 21 72 32 74 49 60 60Z" transform="rotate(335 60 60)"/></g><g class="ly-in"><path d="M60 60C50 53 51 41 60 33 69 41 70 53 60 60Z" transform="rotate(0 60 60)"/><path d="M60 60C50 53 51 41 60 33 69 41 70 53 60 60Z" transform="rotate(60 60 60)"/><path d="M60 60C50 53 51 41 60 33 69 41 70 53 60 60Z" transform="rotate(120 60 60)"/><path d="M60 60C50 53 51 41 60 33 69 41 70 53 60 60Z" transform="rotate(180 60 60)"/><path d="M60 60C50 53 51 41 60 33 69 41 70 53 60 60Z" transform="rotate(240 60 60)"/><path d="M60 60C50 53 51 41 60 33 69 41 70 53 60 60Z" transform="rotate(300 60 60)"/></g><circle class="ly-heart" cx="60" cy="60" r="8"/></svg>{{end}}
+
+{{define "safu"}}<svg class="safu" viewBox="0 0 120 120" aria-hidden="true"><g class="sf-back"><ellipse class="sf-leaf" cx="60" cy="21" rx="16.5" ry="20" transform="rotate(22.5 60 60)"/><ellipse class="sf-leaf alt" cx="60" cy="21" rx="16.5" ry="20" transform="rotate(67.5 60 60)"/><ellipse class="sf-leaf" cx="60" cy="21" rx="16.5" ry="20" transform="rotate(112.5 60 60)"/><ellipse class="sf-leaf alt" cx="60" cy="21" rx="16.5" ry="20" transform="rotate(157.5 60 60)"/><ellipse class="sf-leaf" cx="60" cy="21" rx="16.5" ry="20" transform="rotate(202.5 60 60)"/><ellipse class="sf-leaf alt" cx="60" cy="21" rx="16.5" ry="20" transform="rotate(247.5 60 60)"/><ellipse class="sf-leaf" cx="60" cy="21" rx="16.5" ry="20" transform="rotate(292.5 60 60)"/><ellipse class="sf-leaf alt" cx="60" cy="21" rx="16.5" ry="20" transform="rotate(337.5 60 60)"/></g><g class="sf-ring"><ellipse class="sf-petal" cx="60" cy="25" rx="16.5" ry="23" fill="url(#sfPink)" transform="rotate(0 60 60)"/><ellipse class="sf-petal alt" cx="60" cy="25" rx="16.5" ry="23" fill="url(#sfApricot)" transform="rotate(45 60 60)"/><ellipse class="sf-petal" cx="60" cy="25" rx="16.5" ry="23" fill="url(#sfPink)" transform="rotate(90 60 60)"/><ellipse class="sf-petal alt" cx="60" cy="25" rx="16.5" ry="23" fill="url(#sfApricot)" transform="rotate(135 60 60)"/><ellipse class="sf-petal" cx="60" cy="25" rx="16.5" ry="23" fill="url(#sfPink)" transform="rotate(180 60 60)"/><ellipse class="sf-petal alt" cx="60" cy="25" rx="16.5" ry="23" fill="url(#sfApricot)" transform="rotate(225 60 60)"/><ellipse class="sf-petal" cx="60" cy="25" rx="16.5" ry="23" fill="url(#sfPink)" transform="rotate(270 60 60)"/><ellipse class="sf-petal alt" cx="60" cy="25" rx="16.5" ry="23" fill="url(#sfApricot)" transform="rotate(315 60 60)"/></g><circle class="sf-face" cx="60" cy="60" r="29.5" fill="url(#sfFace)"/><circle class="sf-pollen" cx="60" cy="60" r="26.8"/><g class="sf-look"><g class="sf-eyes"><ellipse cx="49" cy="58" rx="5" ry="6.3"/><ellipse cx="71" cy="58" rx="5" ry="6.3"/><circle class="sf-glint" cx="50.9" cy="55.4" r="2.1"/><circle class="sf-glint" cx="72.9" cy="55.4" r="2.1"/><circle class="sf-glint" cx="47.3" cy="60.8" r="1"/><circle class="sf-glint" cx="69.3" cy="60.8" r="1"/></g><path class="sf-joy" d="M44 60Q49 52.5 54 60M66 60Q71 52.5 76 60"/><ellipse class="sf-cheek" cx="42.5" cy="67.5" rx="4.6" ry="3"/><ellipse class="sf-cheek" cx="77.5" cy="67.5" rx="4.6" ry="3"/><path class="sf-smile" d="M55.8 66.5Q57.9 69.8 60 67.2 62.1 69.8 64.2 66.5"/><ellipse class="sf-mouth" cx="60" cy="69.5" rx="4" ry="4"/></g></svg>{{end}}
+
+{{define "guide"}}<button class="safu-fab" id="guideOpen" type="button" aria-haspopup="dialog" aria-label="Chat with {{.Assistant.Name}}, the AI assistant">{{template "safu"}}<span class="safu-tag" aria-hidden="true">Ask {{.Assistant.Name}}</span></button>
+<section class="safu-panel" id="guidePanel" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+<div class="safu-shell">
+<header class="safu-head">
+<div class="safu-garden" aria-hidden="true"><i></i><i></i><i></i><svg class="safu-hills" viewBox="0 0 410 170" width="410" height="170"><circle class="gd-glow" cx="118" cy="112" r="58"/><circle class="gd-sun" cx="118" cy="112" r="33"/><path class="gd-far" d="M-400 112C-200 78-60 96 40 116S220 92 300 108 380 118 410 104V170H-400Z"/><g transform="translate(34 128) scale(0.92)"><g class="gd-sway" style="animation-delay:-1s"><path class="gd-stem" d="M0 6Q3-16 0-32"/><path class="gd-leaf" d="M1-2Q-12-6-14-22Q0-17 1-2"/><path class="gd-rose" d="M-9-47C-10-34-7-29 0-29S10-34 9-47L4.5-41 0-50-4.5-41Z"/></g></g><g transform="translate(62 132) scale(0.8)"><g class="gd-sway" style="animation-delay:-2.4s"><path class="gd-stem" d="M0 6Q-3-14 0-30"/><path class="gd-leaf" d="M-1-4Q11-7 13-19Q1-16-1-4"/><ellipse class="gd-cream" cx="0" cy="-37.5" rx="4" ry="6.5" transform="rotate(0 0 -31)"/><ellipse class="gd-cream" cx="0" cy="-37.5" rx="4" ry="6.5" transform="rotate(72 0 -31)"/><ellipse class="gd-cream" cx="0" cy="-37.5" rx="4" ry="6.5" transform="rotate(144 0 -31)"/><ellipse class="gd-cream" cx="0" cy="-37.5" rx="4" ry="6.5" transform="rotate(216 0 -31)"/><ellipse class="gd-cream" cx="0" cy="-37.5" rx="4" ry="6.5" transform="rotate(288 0 -31)"/><circle class="gd-pollen" cx="0" cy="-31" r="3.6"/></g></g><g transform="translate(196 134) scale(0.7)"><g class="gd-sway" style="animation-delay:-3s"><path class="gd-stem" d="M0 6Q3-16 0-32"/><path class="gd-leaf" d="M1-2Q-12-6-14-22Q0-17 1-2"/><path class="gd-gold" d="M-9-47C-10-34-7-29 0-29S10-34 9-47L4.5-41 0-50-4.5-41Z"/></g></g><g transform="translate(222 136) scale(0.95)"><g class="gd-sway" style="animation-delay:-0.6s"><path class="gd-stem" d="M0 6Q-3-14 0-30"/><path class="gd-leaf" d="M-1-4Q11-7 13-19Q1-16-1-4"/><ellipse class="gd-rose" cx="0" cy="-37.5" rx="4" ry="6.5" transform="rotate(0 0 -31)"/><ellipse class="gd-rose" cx="0" cy="-37.5" rx="4" ry="6.5" transform="rotate(72 0 -31)"/><ellipse class="gd-rose" cx="0" cy="-37.5" rx="4" ry="6.5" transform="rotate(144 0 -31)"/><ellipse class="gd-rose" cx="0" cy="-37.5" rx="4" ry="6.5" transform="rotate(216 0 -31)"/><ellipse class="gd-rose" cx="0" cy="-37.5" rx="4" ry="6.5" transform="rotate(288 0 -31)"/><circle class="gd-pollen" cx="0" cy="-31" r="3.6"/></g></g><g transform="translate(388 126) scale(0.8)"><g class="gd-sway" style="animation-delay:-1.8s"><path class="gd-stem" d="M0 6Q3-16 0-32"/><path class="gd-leaf" d="M1-2Q-12-6-14-22Q0-17 1-2"/><path class="gd-gold" d="M-9-47C-10-34-7-29 0-29S10-34 9-47L4.5-41 0-50-4.5-41Z"/></g></g><g class="gd-body"><path class="gd-main" pathLength="1" d="M316 0C314 44 326 84 318 136"/><path class="gd-leaf one" d="M319 98C296 98 280 84 274 60 300 62 317 74 319 98"/><path class="gd-leaf two" d="M321 112C338 108 354 94 357 74 336 78 322 90 321 112"/></g><path class="gd-near" d="M-400 150C-240 120-90 116 0 128 70 137 150 118 214 126 290 136 340 114 410 122V171H-400Z"/></svg><div class="safu-air"><span class="safu-bee"><svg viewBox="0 0 34 26"><g class="bee-wings"><ellipse cx="14" cy="7" rx="5" ry="7" transform="rotate(-22 14 7)"/><ellipse cx="21" cy="7" rx="5" ry="7" transform="rotate(18 21 7)"/></g><ellipse class="bee-body" cx="17" cy="16" rx="11" ry="8"/><path class="bee-band" d="M13 8.8V23.2M18.5 8.2V23.8"/><circle class="bee-eye" cx="24.2" cy="14.5" r="1.5"/></svg></span></div></div>
+<span class="safu-av" id="guideFace">{{template "safu"}}</span>
+<div class="safu-who"><strong id="guideTitle"><span class="safu-hi">Hi, I’m </span>{{.Assistant.Name}}</strong><p class="safu-greet">{{.Assistant.Greeting}}</p><p class="safu-now"><span>{{.Assistant.Tagline}}</span><span>Thinking…</span><span>Answering…</span></p></div>
+<button class="safu-ico" id="guideNew" type="button" aria-label="Start a new chat">{{template "ic" "pen"}}</button>
+<button class="safu-ico" id="guideClose" type="button" aria-label="Close the chat">{{template "ic" "x"}}</button>
+</header>
+<div class="safu-log" id="guideLog" role="log" aria-live="polite" tabindex="-1"></div>
+<div class="safu-chips" id="guideChips" role="group" aria-label="Try asking">{{range .Assistant.Questions}}<button type="button">{{template "ic" .Icon}}<span>{{.Ask}}</span></button>{{end}}</div>
+<form class="safu-form" id="guideForm" data-chat="/api/chat">
+<label class="sr-only" for="guideInput">Your question</label>
+<textarea id="guideInput" rows="1" maxlength="1000" placeholder="Ask {{.Assistant.Name}} anything…" autocomplete="off"></textarea>
+<button class="safu-send" type="submit" aria-label="Send">{{template "ic" "send"}}</button>
+</form>
+<p class="safu-note">{{.Assistant.Name}} is an AI and can be wrong. Questions are sent to Google Gemini.</p>
+</div>
+</section>
+<script type="application/json" id="guideData">{{json .Guide}}</script>{{end}}

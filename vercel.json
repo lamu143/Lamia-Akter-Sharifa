@@ -1,0 +1,4 @@
+{
+  "framework": null, "installCommand": "", "buildCommand": "", "outputDirectory": "dist",
+  "functions": { "api/chat.go": { "includeFiles": "content.json", "maxDuration": 60 } }
+}

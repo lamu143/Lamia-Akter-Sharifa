@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ES2022", "moduleResolution": "bundler", "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true, "outDir": "../static", "rootDir": ".", "skipLibCheck": true
+  },
+  "files": ["theme.ts", "boot.ts", "client.d.ts"]
+}

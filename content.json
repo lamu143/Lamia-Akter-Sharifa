@@ -1,0 +1,274 @@
+{
+  "_help": "এই ফাইলটাই পুরো সাইটের লেখা। **দুই তারা** দিলে মোটা অক্ষর হয়। বদলানোর পর go run . চালালেই নতুন লেখা দেখা যাবে। ছবি, নামের অক্ষর (initial) বা skills-এর logo বদলালে আগে cargo run --release -p kit চালান।",
+  "person": {
+    "first": "Lamia Akter",
+    "last": "Sharifa",
+    "initial": "L",
+    "title": "AI Enthusiast & Aspiring Researcher",
+    "email": "you@example.com",
+    "city": "Dhaka, Bangladesh",
+    "timezone": "Asia/Dhaka",
+    "utc": "UTC+6",
+    "status": "Open to Research & Collaboration",
+    "site_url": "",
+    "description": "Portfolio of Lamia Akter Sharifa. Projects, skills, research and ways to connect.",
+    "cv_url": ""
+  },
+  "photo": { "crop_x": 150, "crop_y": 610, "crop_size": 760 },
+  "socials": [
+    { "name": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/lamia-akter-sharifa-6951b5386/", "note": "Work history and connections" },
+    { "name": "GitHub", "icon": "github", "url": "https://github.com/lamu143", "note": "Code and open source" },
+    { "name": "Facebook", "icon": "messenger", "url": "https://www.facebook.com/lamia.aktersharifa12", "note": "Connect on Facebook" }
+  ],
+  "hero": {
+    "roles": [
+      { "label": "AI Enthusiast", "icon": "spark" },
+      { "label": "Aspiring Researcher", "icon": "flask" },
+      { "label": "AR/VR & Game Lab", "icon": "vr" }
+    ],
+    "typed": ["Building Impactful AI for the Future", "CSE Student · Future-Ready Innovator", "Exploring AR/VR & Intelligent Systems"],
+    "copy": "I study CSE at Daffodil International University and work in its AR/VR & Game Development Lab. I build AI tools for real needs, like ShasthoGrid.",
+    "facts": [
+      { "icon": "trophy", "title": "3rd place", "text": "HACK THE VIBE 2026, solo vibe coding", "link": "#achievements" },
+      { "icon": "pulse", "title": "ShasthoGrid", "text": "Clinical decision support for Bangladesh", "link": "#projects" },
+      { "icon": "vr", "title": "AR/VR lab member", "text": "Research Wing, Daffodil International University", "link": "#experience" }
+    ]
+  },
+  "about": {
+    "lead": "I'm **Lamia Akter Sharifa**, a **CSE student** at **Daffodil International University** and an active member of the **AR/VR & Game Development Lab Research Wing**. I focus on **AI**, **applied research**, and building **human-centered solutions** like **ShasthoGrid** that create real-world impact.",
+    "chips": [
+      { "label": "AI & Research", "icon": "spark" },
+      { "label": "AR/VR & Game Lab", "icon": "vr" },
+      { "label": "Problem Solving", "icon": "code" }
+    ],
+    "stats": [
+      { "value": "3rd", "label": "Hack The Vibe 2026" },
+      { "value": "Top 50", "label": "Agent X AI Challenge" },
+      { "value": "DIU", "label": "AR/VR Lab Member" }
+    ],
+    "more": "As an active member of the AR/VR & Game Development Lab Research Wing at Daffodil International University, I enjoy combining Artificial Intelligence, prompt engineering, and interactive prototyping to solve meaningful problems. I secured 3rd Place in the Code-ArenaX HACK THE VIBE 2026 Solo Vibe Coding Championship with Project: ShasthoGrid, and achieved Top 50 (50th position) at Agent X: The AI Challenge powered by Microsoft and NetCom Learning among 47+ universities and 50,000+ students.",
+    "info": [
+      { "k": "Name", "v": "Lamia Akter Sharifa" },
+      { "k": "Based in", "v": "Dhaka, Bangladesh" },
+      { "k": "Focus", "v": "AI, Research & AR/VR" },
+      { "k": "University", "v": "Daffodil International University" }
+    ],
+    "code_builds": ["AI solutions", "ShasthoGrid", "AR/VR prototypes"],
+    "code_learning": ["AI engineering", "applied research"],
+    "code_open_to": ["research", "hackathons", "collaborations"]
+  },
+  "ticker_one": [
+    { "name": "TypeScript", "icon": "typescript" }, { "name": "React", "icon": "react" }, { "name": "Next.js", "icon": "nextjs" },
+    { "name": "Node.js", "icon": "nodejs" }, { "name": "Go", "icon": "go" }, { "name": "C#", "icon": "csharp" },
+    { "name": "Rust", "icon": "rust" }, { "name": "FastAPI", "icon": "fastapi" }, { "name": "Django", "icon": "django" },
+    { "name": "PostgreSQL", "icon": "postgresql" }, { "name": "Docker", "icon": "docker" }, { "name": "AWS", "icon": "aws" }
+  ],
+  "ticker_two": [
+    { "name": "Python", "icon": "python" }, { "name": "PyTorch", "icon": "pytorch" }, { "name": "TensorFlow", "icon": "tensorflow" },
+    { "name": "scikit-learn", "icon": "scikit-learn" }, { "name": "Hugging Face", "icon": "huggingface" }, { "name": "NumPy", "icon": "numpy" },
+    { "name": "Figma", "icon": "figma" }, { "name": "Notion", "icon": "notion" }, { "name": "GitHub", "icon": "github" }
+  ],
+  "skills": [
+    { "name": "Frontend", "short": "Frontend", "color": "#D35F8D", "logos": ["react", "nextjs", "typescript"], "points": ["Responsive UI & mobile-first layouts", "Component design with React & Next.js", "Clean typography, color & accessibility", "Interactive prototyping in TypeScript"], "tools": ["React", "Next.js", "TypeScript"] },
+    { "name": "Backend", "short": "Backend", "color": "#9A6150", "logos": ["python", "fastapi", "go", "rust"], "points": ["REST APIs with Python & FastAPI", "Structured data modeling & validation", "Offline-first PWA logic & caching", "Version control & clean code workflows"], "tools": ["Python", "FastAPI", "Go", "Rust"] },
+    { "name": "Data & Infra", "short": "Infra", "color": "#DB8F78", "logos": ["postgresql", "docker", "aws"], "points": ["Relational schema design in PostgreSQL", "Container basics with Docker", "Static & cloud deployment pipelines", "Performance & asset optimization"], "tools": ["PostgreSQL", "Docker", "AWS"] },
+    { "name": "AI / ML", "short": "AI / ML", "color": "#A97DB4", "logos": ["pytorch", "tensorflow", "huggingface"], "points": ["Structured prompt engineering & evaluation", "LLM-assisted workflows & rapid prototyping", "Applied AI exploration with Python", "Human-centered AI solution design"], "tools": ["PyTorch", "TensorFlow", "Hugging Face"] },
+    { "name": "Research", "short": "Research", "color": "#AD4A80", "logos": ["qiskit", "numpy", "python"], "points": ["Literature review & problem framing", "AR/VR & Game Dev Lab research activities", "Experimental prototyping & documentation", "Technical writing & presentation"], "tools": ["Python", "NumPy"] },
+    { "name": "Leadership", "short": "Leadership", "color": "#C65A5C", "logos": ["github", "linear", "notion", "slack", "figma"], "points": ["Hackathon planning & solo/team execution", "UI wireframing & design review in Figma", "Cross-team collaboration & communication", "Knowledge sharing in Notion & GitHub"], "tools": ["Notion", "Slack", "Figma"] }
+  ],
+  "projects_intro": "AI and health-tech, made with real communities in mind.",
+  "projects": [
+    {
+      "name": "ShasthoGrid",
+      "meta": "2026 · Clinical decision support · Health-tech",
+      "desc": "A clinical decision-support platform for Bangladesh. It checks antibiotics against WHO AWaRe guidance, scores patients with NEWS2, and matches critical cases to a staffed ICU bed and compatible blood with Google OR-Tools, using race-proof bookings so the last bed is never given twice. Offline-first, in Bangla and English.",
+      "tags": ["WHO AWaRe", "OR-Tools CP-SAT", "PostgreSQL", "Offline-first PWA"],
+      "chip": "AWaRe · NEWS2 · ICU & blood",
+      "image": "static/img/shasthogrid.webp",
+      "alt": "ShasthoGrid homepage: Safe care, proven at every step, with a map routing a critical patient to an ICU bed and a blood courier",
+      "tint": "var(--teal)",
+      "code": "https://github.com/razibr246/ShasthoGrid",
+      "live": "https://shasthogrid.vercel.app/"
+    },
+    { "name": "Project Two", "meta": "Year · Type of project", "desc": "What the project does, who it is for, and the one result you are proud of.", "tags": ["Tag one", "Tag two", "Tag three"], "chip": "Sample preview", "thumb": "chart", "tint": "var(--blue)" },
+    { "name": "Project Three", "meta": "Year · Type of project", "desc": "What the project does, who it is for, and the one result you are proud of.", "tags": ["Tag one", "Tag two", "Tag three"], "chip": "Sample preview", "thumb": "ledger", "tint": "var(--a2)" },
+    { "name": "Project Four", "meta": "Year · Type of project", "desc": "What the project does, who it is for, and the one result you are proud of.", "tags": ["Tag one", "Tag two", "Tag three"], "chip": "Sample preview", "thumb": "uptime", "tint": "var(--ok)" },
+    { "name": "Project Five", "meta": "Year · Type of project", "desc": "What the project does, who it is for, and the one result you are proud of.", "tags": ["Tag one", "Tag two", "Tag three"], "chip": "Sample preview", "thumb": "letters", "tint": "var(--rose)" }
+  ],
+  "more_projects": [
+    { "name": "Project Six", "meta": "Year · Type of project", "desc": "Smaller work, class projects or experiments go in this second row.", "tags": ["Tag one", "Tag two"], "chip": "Sample preview", "thumb": "code", "tint": "var(--a2)" },
+    { "name": "Project Seven", "meta": "Year · Type of project", "desc": "Smaller work, class projects or experiments go in this second row.", "tags": ["Tag one", "Tag two"], "chip": "Sample preview", "thumb": "trace", "tint": "var(--rose)" }
+  ],
+  "research_intro": "What I explore at the AR/VR & Game Development Lab, where AI, interactive systems and people meet.",
+  "research": [
+    {
+      "icon": "spark",
+      "date": "2025 – Present",
+      "name": "Artificial Intelligence & Prompting",
+      "desc": "Exploring **LLM workflows**, **structured prompt engineering**, and **applied AI systems** to solve practical problems faster and more reliably.",
+      "tags": ["AI", "Prompt Engineering"],
+      "tint": "blue"
+    },
+    {
+      "icon": "vr",
+      "date": "2025 – Present",
+      "name": "AR/VR & Immersive Systems",
+      "desc": "Researching **interactive 3D experiences**, **spatial computing**, and **virtual prototyping** as an active member of the DIU **AR/VR & Game Development Lab**.",
+      "tags": ["AR/VR", "Game Dev Lab"],
+      "tint": "teal"
+    },
+    {
+      "icon": "atom",
+      "date": "2026 – Present",
+      "name": "Digital Health & Smart Solutions",
+      "desc": "Building accessible, human-centered prototypes like **Project: ShasthoGrid** — turning **AI research ideas** into impactful tools for real communities.",
+      "tags": ["Healthcare AI", "Prototyping"],
+      "tint": "rose"
+    }
+  ],
+  "achievements_intro": "The competitions, the certificates, and the people who stood beside me.",
+  "achievements": [
+    {
+      "big": "3rd",
+      "cap": "Second Runner-up · HACK THE VIBE 2026",
+      "level": "Solo Vibe Coding",
+      "date": "10 December 2026",
+      "badge": "Hackathon · DIU",
+      "name": "HACK THE VIBE 2026 — Code-ArenaX Hackathon",
+      "desc": "Secured **3rd Place (Second Runner-up)** in the **Solo Vibe Coding Championship** with **Project: ShasthoGrid** as an active member of the **AR/VR & Game Development Lab Research Wing, Daffodil International University**. Award and certificate presented by **Dr. Fernaz Narin Nur** (Convener, Daffodil AI Club) and **Mr. Md. Hasanuzzaman Dipu** (Convener, AR/VR & Game Development Lab Research Wing), under the mentorship of **Nishat Shishir** (Lecturer, DIU). Organized by **Code-ArenaX** with Platform Partner **ZERØX404**, Academic Partner **Daffodil AI Club**, and Technical Partner **AR/VR & Game Development Lab**.",
+      "team": "**Project: ShasthoGrid** · Solo Entry · Certificate ID: **HTV26-A-0003**",
+      "photos": [
+        {
+          "src": "static/img/hack-the-vibe-award.jpg",
+          "alt": "Lamia Akter Sharifa receiving the 3rd Place award and certificate at HACK THE VIBE 2026",
+          "cap": "Receiving the 3rd Place award and certificate from Dr. Fernaz Narin Nur and Mr. Md. Hasanuzzaman Dipu at HACK THE VIBE 2026."
+        },
+        {
+          "src": "static/img/hack-the-vibe-certificate.jpg",
+          "alt": "HACK THE VIBE 2026 Certificate of Achievement for 3rd Position — Lamia Akter Sharifa",
+          "cap": "Official Certificate of Achievement · 3rd Position (Second Runner-up) · Project: ShasthoGrid · ID: HTV26-A-0003 · 10 December 2026."
+        },
+        {
+          "src": "static/img/hack-the-vibe-mentor.jpg",
+          "alt": "Lamia Akter Sharifa with Hackathon Mentor Nishat Shishir, Lecturer, DIU",
+          "cap": "With Hackathon Mentor Nishat Shishir (Lecturer, Daffodil International University) · AR/VR & Game Development Lab."
+        }
+      ]
+    },
+    {
+      "big": "Top 50",
+      "cap": "50th Position · Agent X AI Challenge",
+      "level": "National AI Challenge",
+      "date": "16 November 2025",
+      "badge": "AI · Prompting",
+      "name": "Agent X: The AI Challenge",
+      "desc": "After six months of dedication, successfully completed **Agent X: The AI Challenge**, an AI prompting competition powered by **Microsoft**, **NetCom Learning**, and **NetCom Learning Bangladesh**. Achieved **50th position** at **Daffodil International University (DIU)**, competing among **47+ universities** and **50,000+ students** nationwide. This journey strengthened practical skills in **AI, problem-solving, and innovation** — with sincere gratitude to everyone who supported along the way.",
+      "team": "**Microsoft × NetCom Learning** · 47+ Universities · 50,000+ Students",
+      "photos": [
+        {
+          "src": "static/img/agentx-prize.jpg",
+          "alt": "Lamia Akter Sharifa receiving recognition at the Agent X Prize Giving Ceremony",
+          "cap": "Receiving the Agent X recognition award on stage at the Prize Giving Ceremony at Daffodil International University."
+        },
+        {
+          "src": "static/img/agentx-team.jpg",
+          "alt": "Lamia Akter Sharifa with fellow participants on stage at Agent X",
+          "cap": "On stage with fellow participants at Agent X: An AI Prompting Competition (16 November 2025)."
+        },
+        {
+          "src": "static/img/agentx-group.jpg",
+          "alt": "Finalists group photo at the Agent X Prize Giving Ceremony",
+          "cap": "Finalists and organizers at the Agent X Prize Giving Ceremony · Powered by Microsoft & NetCom Learning."
+        }
+      ]
+    }
+  ],
+  "experience_intro": "Lab work, hackathons and everything I keep learning along the way.",
+  "experience": [
+    {
+      "icon": "spark",
+      "tint": "blue",
+      "year": "2026",
+      "cat": "Learning & Dev",
+      "date": "Present",
+      "name": "AI & Software Development Learner",
+      "org": "B.Sc. in CSE · Self-Directed & Academic",
+      "points": [
+        "Actively learning **AI engineering, prompt design, and full-stack software development**.",
+        "Built **Project: ShasthoGrid** and placed **3rd at HACK THE VIBE 2026** and **Top 50 at Agent X: The AI Challenge**."
+      ],
+      "tags": ["AI", "Prompt Engineering", "Software Dev"]
+    },
+    {
+      "icon": "vr",
+      "tint": "a2",
+      "year": "2025",
+      "cat": "Research Wing",
+      "date": "Present",
+      "name": "Active Member — AR/VR & Game Development Lab",
+      "org": "Daffodil International University (DIU)",
+      "points": [
+        "Contributing as an **active member** of the **AR/VR & Game Development Lab Research Wing**.",
+        "Collaborating on **immersive technology, interactive prototyping, and hackathon innovation** under lab mentorship."
+      ],
+      "tags": ["AR/VR", "Game Dev Lab", "Teamwork"]
+    },
+    {
+      "icon": "flask",
+      "tint": "rose",
+      "year": "2025",
+      "cat": "Research",
+      "date": "Ongoing",
+      "name": "Research Wing Contributor",
+      "org": "AR/VR & Game Development Lab · DIU",
+      "points": [
+        "Exploring applied research topics across **Artificial Intelligence and AR/VR systems**.",
+        "Focused on **problem-solving, rapid prototyping, and building practical solutions** for real-world impact."
+      ],
+      "tags": ["Research", "AI", "Innovation"]
+    }
+  ],
+  "education": [
+    {
+      "cat": "Bachelor's degree",
+      "name": "Daffodil International University",
+      "abbr": "DIU",
+      "degree": "B.Sc. in Computer Science & Engineering (CSE)",
+      "place": "Dhaka, Bangladesh",
+      "start": "2025-01-01",
+      "end": "2028-12-31",
+      "logo": "static/img/diu-logo.webp"
+    }
+  ],
+  "beyond_title": "Work",
+  "beyond_intro": "Stories, poems, books and photographs: the things you make and love when the laptop is closed.",
+  "loves": [
+    { "name": "Stories", "desc": "Short fiction and small moments worth keeping.", "color": "#C4553D", "icon": "story" },
+    { "name": "Poetry", "desc": "A few lines at a time, when words come.", "color": "#B794F4", "icon": "quill" },
+    { "name": "Books", "desc": "What I'm reading, and what stayed with me.", "color": "#C58B50", "icon": "book" },
+    { "name": "Photography", "desc": "Frames I've caught: light, streets and people.", "color": "var(--blue)", "icon": "camera" },
+    { "name": "Blog", "desc": "Longer notes, when there is something to say.", "color": "var(--teal)", "icon": "rss" }
+  ],
+  "contact": {
+    "sub": "I'm open to research, hackathons and collaborations.",
+    "intro": "Have an idea, a research question, or a team that needs one more pair of hands? Leave a message and I'll write back."
+  },
+  "assistant": {
+    "name": "Safu",
+    "tagline": "Ask me anything about Lamia",
+    "greeting": "I know this whole site. Ask me about Lamia, in English or বাংলা.",
+    "questions": [
+      {"ask": "What is ShasthoGrid?", "icon": "pulse"},
+      {"ask": "Which awards has Lamia won?", "icon": "trophy"},
+      {"ask": "Lamia কী কী স্কিল জানে?", "icon": "bloom"},
+      {"ask": "How can I get in touch?", "icon": "mail"}
+    ]
+  },
+  "guide": [
+    { "ask": "Projects", "keys": ["project", "shasthogrid", "work", "built", "প্রজেক্ট", "কাজ"], "answer": "The featured work is in the Projects section. Use the arrows there, or drag, to see each one.", "go": "projects" },
+    { "ask": "Skills", "keys": ["skill", "tool", "stack", "tech", "স্কিল", "দক্ষতা"], "answer": "The Skills section is a flower with six petals. Pick one to see its skills and tools.", "go": "skills" },
+    { "ask": "Experience", "keys": ["experience", "job", "role", "club", "অভিজ্ঞতা", "চাকরি"], "answer": "Roles and club work are on the timeline in the Experience section.", "go": "experience" },
+    { "ask": "Achievements", "keys": ["award", "win", "won", "achievement", "hackathon", "prize", "পুরস্কার", "অর্জন"], "answer": "The awards and certificates are in the Achievements section, with photos.", "go": "achievements" },
+    { "ask": "Contact", "keys": ["contact", "touch", "email", "hire", "message", "cv", "যোগাযোগ", "ইমেইল"], "answer": "The quickest way is the message form in the Contact section. The email address is there too.", "go": "contact" }
+  ]
+}
