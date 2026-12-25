@@ -89,8 +89,8 @@ Without a key, Safu still says hello and answers the four suggested questions wi
 বদলানোর পর:
 
 ```sh
-go test ./...
 go run . -export dist
+go test ./...
 git add -A && git commit -m "Update content" && git push
 ```
 
