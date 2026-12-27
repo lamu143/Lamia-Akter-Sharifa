@@ -12,7 +12,7 @@
     "status": "Open to Research & Collaboration",
     "site_url": "https://lamia-akter-sharifa.vercel.app",
     "description": "Lamia Akter Sharifa studies CSE at Daffodil International University, works in its AR/VR & Game Development Lab, and builds AI tools for real needs, like ShasthoGrid.",
-    "cv_url": ""
+    "cv_url": "static/cv.html"
   },
   "photo": { "crop_x": 150, "crop_y": 610, "crop_size": 760 },
   "socials": [
